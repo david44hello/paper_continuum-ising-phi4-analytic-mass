@@ -1,0 +1,703 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={The Lightest Particle Mass Varies Real-Analytically in Nonzero-Field Continuum 2D/3D Ising and 2D/Above-Critical 3D phi\string^4, Growing Strictly in Ising},
+  pdfauthor={Dave Goel}
+}
+
+\setlist[enumerate,1]{label=(\roman*)}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Tr}{Tr}
+
+\title[Real-Analytic Lightest Particle Mass in Continuum Ising and $\phi^4$]{The Lightest Particle Mass Varies Real-Analytically in Nonzero-Field Continuum 2D/3D Ising and 2D/Above-Critical 3D $\phi^4$, Growing Strictly in Ising}
+\author{Dave Goel}
+\subjclass[2020]{Primary 81T08; Secondary 82B20, 81T10, 82B26}
+\keywords{continuum Ising scaling limit, $\phi^4$ field theory, lightest particle mass, real analyticity, strict monotonicity, Lee--Yang theorem}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25637135}{December 25, 2026, 18:01 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/LXLMB.XRCJJ}{mathpreprints.org/LXLMB.XRCJJ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We consider the relativistic continuum quantum field theories obtained as scaling limits of ferromagnetic Ising models and $\phi^4$ models in two and three space-time dimensions in the presence of a nonzero external magnetic field (or linear term) $u\ne0$: planar Ising scaling limits at every scaled temperature, two-dimensional $\phi^4_2$ theories at every mass, three-dimensional $\phi^4_3$ theories above the critical mass, and three-dimensional Ising scaling limits above, at, and below the critical temperature. In all four families, we prove that the lightest particle mass $m(u)$ is a real-analytic, nondecreasing function of $u$ on $(0,\infty)$ \textup{(}and even in $u$\textup{)}. Moreover, for the two- and three-dimensional Ising scaling limits at every temperature, we prove that $m(u)\to\infty$ as $u\to\infty$ and hence that $m(u)$ is strictly increasing on $(0,\infty)$. The proof avoids complexifying the transfer semigroup or the particle Hamiltonian: it combines Lee--Yang positivity and the two-constants theorem to control the time-slice pair correlation for complex $u$ in the right half-plane, a static one-particle localization and Hilbert--Schmidt compactness argument to establish a uniform local spectral gap above $m(u_0)$ on real parameters from the uniqueness of the lightest particle, and an elementary cross lemma in two complex variables to continue the reciprocal Stieltjes function across the pole at $m(u)$.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/LXLMB.XRCJJ}{mathpreprints.org/LXLMB.XRCJJ} and \href{https://github.com/david44hello/paper_continuum-ising-phi4-analytic-mass/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 18:01 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25637135}{doi:10.5281/zenodo.25637135} (latest \href{https://doi.org/10.5281/zenodo.25637134}{25637134}) \textperiodcentered{} \href{https://github.com/david44hello/paper_continuum-ising-phi4-analytic-mass/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+\begin{itemize}[leftmargin=*]
+\item For the continuum scaling limits of the two- and three-dimensional Ising models in a magnetic field \textup{(}above, at, and below $T_c$\textup{)}, the two-dimensional $\phi^4_2$ field theory \textup{(}at any mass\textup{)}, and the three-dimensional $\phi^4_3$ field theory above the critical mass, we prove that the lightest particle mass $m(u)$ is real analytic and nondecreasing in the external field parameter $u$ on $(0,\infty)$.
+\item Combining real analyticity with the Griffiths--Hurst--Sherman inequality and large-field scaling yields strict monotonicity: $u\mapsto m(u)$ diverges as $u\to\infty$ and is strictly increasing on $(0,\infty)$ \textup{(}and strictly decreasing on $(-\infty,0)$\textup{)} for the two- and three-dimensional Ising scaling limits at every temperature.
+\item The proof keeps all spectral, cluster, and Markov-semigroup estimates strictly on real parameters: uniqueness of the lightest particle at $u_0$ yields a uniform local upper mass gap near $u_0$, which continues the reciprocal Stieltjes function uniformly on real $u$, and a two-variable cross lemma transfers analyticity from the Lee--Yang right half-plane to the simple zero at $m(u)$.
+\end{itemize}
+
+\subsection{Models and main result}
+We consider four families of relativistic Euclidean quantum field theories $X^{(u)}$ on $\R^{1+\mathfrak d}$ ($\mathfrak d\in\{1,2\}$), indexed by an external field (or linear term) parameter $u\in(0,\infty)$:
+\begin{enumerate}[label=(\Alph*)]
+\item \emph{Planar Ising scaling limits \textup{(}$\mathfrak d=1$\textup{)}:} the scaling limit as $R\to\infty$ of the nearest-neighbor Ising model on $\Z^2$ at inverse temperature $\beta=\beta_c+c/R$ (any fixed $c\in\R$) and magnetic field $h=uR^{-15/8}$, with smeared field $X_R(f)=R^{-15/8}\sum_{x\in\Z^2}f(x/R)\sigma_x$ \cite{GoelPlanar}.
+\item \emph{Two-dimensional $\phi^4_2$ field theories \textup{(}$\mathfrak d=1$\textup{)}:} the infinite-volume $\lambda:\!\phi^4\!:\!_2+\frac12\mu:\!\phi^2\!:\!_2-u\phi$ Euclidean field theory (with free part $\frac12|\nabla\phi|^2+\frac12\phi^2$ and Wick powers with respect to the free field of mass~$1$) for any fixed coupling $\lambda>0$ and any fixed renormalized mass $\mu\in\R$ \cite{GoelPlanar}.
+\item \emph{Three-dimensional $\phi^4_3$ field theories above $T_c$ \textup{(}$\mathfrak d=2$\textup{)}:} the infinite-volume $\phi^4_3$ Euclidean field theory with any fixed $\lambda>0$, renormalized mass $\mu>\mu_c(\lambda)$ above the critical mass of \cite{PW}, and linear term $-u\phi$ \cite{GoelPhi4Three}.
+\item \emph{Three-dimensional Ising scaling limits \textup{(}$\mathfrak d=2$\textup{)}:} the scaling limits of the nearest-neighbor Ising model on $\Z^3$ with magnetic field $h=u/S$ and $X_R(f)=S^{-1}\sum_{x\in\Z^3}f(x/R)\sigma_x$ in all three temperature regimes of \cite{Goel3DField}: above $T_c$ ($\beta\uparrow\beta_c$, with $R$ the zero-field second-moment correlation length, $\chi$ the zero-field magnetic susceptibility, and $S^2=R^3\chi$), at $T_c$ ($\beta=\beta_c$, $R\to\infty$, $S^2=\sum_{i,j}e^{-(|i|^2+|j|^2)/R^2}G_{\beta_c}(i-j)$ with critical two-point function $G_{\beta_c}$), and below $T_c$ ($\beta\downarrow\beta_c$, with $R=R(\beta)$ the energy length scale and $S$ given by the same critical normalization).
+\end{enumerate}
+
+For every $u>0$ in each family (A)--(D), the Osterwalder--Schrader reconstruction yields a relativistic quantum field theory with Hilbert space $\cH^{(u)}$, unique vacuum $\Omega^{(u)}$, Hamiltonian $H^{(u)}$, spatial momentum $P^{(u)}$, and mass operator $M^{(u)}=((H^{(u)})^2-|P^{(u)}|^2)^{1/2}$. By \cite{GoelPlanar,Goel3DField,GoelPhi4Three} these theories are asymptotically complete at all energies and have a strictly positive mass gap
+\[
+ m(u):=\inf\sigma\big(M^{(u)}\big|_{\cH^{(u)}\ominus\C\Omega^{(u)}}\big)>0.
+\]
+Moreover, by \cite[Theorem~1.1]{GoelUniquePhi4} (for (B) and (C)) and \cite[Theorem~1.1]{GoelUniqueIsing} (for (A) and (D)), for every $u>0$ there is \emph{exactly one} particle of mass $m(u)$ (of spin zero when $\mathfrak d=2$), its mass is isolated from the rest of $\sigma(M^{(u)})$, and the field $X^{(u)}$ creates it from the vacuum. Our main result establishes real analyticity and strict monotonicity of this lightest particle mass as a function of $u$.
+
+\begin{theorem}[Real analyticity and strict monotonicity of $m(u)$]\label{thm:main}
+In each of the four families {\rm(A)}--{\rm(D)}, the lightest particle mass $u\mapsto m(u)$ is real analytic and nondecreasing on $(0,\infty)$. Moreover, in the Ising scaling-limit families {\rm(A)} and {\rm(D)}, we have $\lim_{u\to\infty}m(u)=+\infty$ and $u\mapsto m(u)$ is strictly increasing on $(0,\infty)$.
+\end{theorem}
+
+By global spin-flip symmetry $\sigma\mapsto-\sigma$ (or $\phi\mapsto-\phi$), $m(-u)=m(u)$ for $u<0$, so $m$ is likewise real analytic on $(-\infty,0)$ in all four families and strictly decreasing there in (A) and (D).
+
+\subsection{Background and context}
+The analytic dependence of particle masses on external fields is a classical problem in constructive quantum field theory and statistical mechanics. In two dimensions at the critical temperature $T=T_c$, scaling fixes the field dependence of every mass to a pure power $u^{8/15}$ (with Zamolodchikov's integrable $E_8$ prediction \cite{Zamolodchikov} for the mass ratios), while away from $T_c$ integrability is lost and the dependence of the lightest mass $m(u)$ on the scaled field and temperature has been investigated numerically and analytically in \cite{ZamolodchikovHigh,Xu}. For the planar Ising scaling limit, Camia, Garban and Newman constructed the near-critical magnetization field \cite{CGN}, Camia, Jiang and Newman proved exponential decay \cite{CJN} and studied spectral-mass fluctuations \cite{CJNGauss}, and Jiang and Klausen proved that at the critical temperature in a field the spectral measure of the spin field has only isolated atoms below $2m$ \cite{JK}. In two-dimensional $\phi^4_2$ theory, Glimm, Jaffe and Spencer established an isolated lightest particle at weak coupling \cite{GJS}, Spencer proved a positive mass gap for strong external fields \cite{SpencerMassGap}, and Imbrie proved an upper mass gap at weak coupling in a small field \cite{Imbrie80}.
+
+On the \emph{lattice} Ising model at fixed spacing, joint real analyticity of the directional inverse correlation length $\tau_{\beta,h}(s)$ on $\{\beta>0,\ h\ne0\}\times S^{d-1}$ was proved in \cite{GoelLatticeAnalytic}, avoiding complexification of the Ruelle operator by combining a Lee--Yang zero-free region with uniform real-parameter Ornstein--Zernike renewal and an elementary cross lemma. That lattice argument relies on fixed-lattice double random-current estimates \cite{OttField} whose constants degenerate as the lattice spacing shrinks to zero. Theorem~\ref{thm:main} proves the continuum counterpart across all four scaling-limit families (A)--(D), nonperturbatively at every coupling and temperature.
+
+\subsection{Outline of the proof}
+Rather than attempting to complexify the infinite-volume particle Hamiltonian $H^{(u)}$ or the multiscale cluster operators of \cite{GoelHighTemp,GoelPlanar,Goel3DField,GoelPhi4Three}, we keep all operator and probabilistic estimates on \emph{real} parameters $u>0$ and transfer analyticity from the Lee--Yang half-plane via the reciprocal Stieltjes function:
+\begin{enumerate}
+\item \emph{Complex-field analyticity and H\"older-$1/2$ continuity \textup{(}Section~\ref{sec:complex}\textup{)}.} By the Lee--Yang circle theorem \cite{LeeYang} and Griffiths--Simon \cite{GriffithsSimon}, $\operatorname{Re}\langle\sigma_x\rangle>0$ whenever $\operatorname{Re}h_y>0$ everywhere. Schwarz-lemma bounds for functions of positive real part and Cauchy derivatives give uniform bounds on all $n$-point connected Schwinger functions on compact subsets of $\mathbb H_+=\{\operatorname{Re}u>0\}$ (Lemma~\ref{cmp:ly}). Choosing a nonnegative smooth test $f$ supported in $(\frac18,\frac14)\times B_{1/2}(0)$ (inside the unit ball of $\R^{1+\mathfrak d}$, so $\operatorname{supp}\Theta f$ and $\operatorname{supp}\tau_{(|n|,y)}f$ stay separated even at $n=0,y=0$, avoiding UV singularities in $\phi^4_3$) and applying the two-constants lemma \emph{pointwise} to $G_u(n,y)$ before integrating over $y\in\R^{\mathfrak d}$ yields analyticity of the time-slice pair correlation $k_u(n)=\int_{\R^{\mathfrak d}}G_u(n,y)\,dy$ on $\mathbb H_+$ with uniform exponential decay (Proposition~\ref{cmp:kn}). A slit-disc harmonic-measure bound then gives explicit H\"older-$1/2$ continuity of $m(u)$ on $(0,\infty)$ (Proposition~\ref{cmp:cont}).
+\item \emph{Uniform local upper mass gap above $m(u_0)$ \textup{(}Section~\ref{sec:gap}\textup{)}.} To rule out a second particle mass colliding with $m(u_0)$ as $u\to u_0$, we prove a uniform static one-particle localization lower bound $\langle v,\mathcal T_\rho^{(u)}v\rangle\ge c>0$ below $2m(u_-)$ using the static multiscale tower of \cite[Section~6.4]{GoelHighTemp} (Lemma~\ref{gap:loc}), and a uniform Hilbert--Schmidt finite-rank approximation for $K_R^{(u)}=e^{-s_0H_R^{(u)}}E_{B(0,\rho)}^{(u)}$ near $u_0$ (Lemma~\ref{gap:hs}), using interior-tilted infinite-volume laws (avoiding boundary blowup) and a denominator-free Bayes $L^2$ continuity bound. A singular-value decomposition of the Hilbert--Schmidt remainder together with Markov's inequality on a small momentum ball $B_{\delta_0}$ shows that if a second eigenvalue approached $m(u_0)$ along $u_j\to u_0$, the second eigenvalue $\lambda_2$ of a fixed $N\times N$ Gevrey-filtered Gram matrix $G^{(u_j)}(P)$ would have a positive integral over $B_{\delta_0}$; equicontinuity (\cite[Lemmas~6.1--6.2]{GoelHighTemp}) and Stone--Weierstrass convergence pass this to $G^{(u_0)}(P)$, contradicting the uniqueness of the lightest particle at $u_0$ \cite{GoelUniquePhi4,GoelUniqueIsing} (Proposition~\ref{gap:main}).
+\item \emph{Reciprocal Stieltjes function, cross lemma, and strict monotonicity \textup{(}Section~\ref{sec:analytic}\textup{)}.} Using the uniform local gap above $m(u_0)$ and the positive K\"all\'en--Lehmann weight $Z_f(u_0)>0$, the reciprocal Stieltjes function $F_u(z)=1/g_u(z)$ continues analytically and uniformly boundedly to a single connected open domain $D\subset\C$ containing $[0,m(u_0)]$ for all real $u$ near $u_0$ (Lemma~\ref{ana:recip}). An elementary cross lemma in $\C\times\C$ (Lemma~\ref{ana:cross}) extends $F(u,z)$ jointly analytically to a neighborhood of $(u_0,m(u_0))$, where $\partial_z F(u_0,m(u_0))=-1/Z_f(u_0)\ne0$, and the real-analytic implicit function theorem yields real analyticity of $m(u)$. Finally, scaling and large-field decay bounds prove $m(u)\to\infty$ as $u\to\infty$ in families (A) and (D), giving strict monotonicity on $(0,\infty)$ (Proposition~\ref{ana:mono}).
+\end{enumerate}
+
+\subsection{What remains open}
+\begin{itemize}[leftmargin=*]
+\item \emph{Strict monotonicity for $\phi^4_2$ and $\phi^4_3$.} Theorem~\ref{thm:main} establishes real analyticity and nondecreasing monotonicity $m'(u)\ge0$ for both $\phi^4_2$ and above-critical $\phi^4_3$; by the identity theorem, strict monotonicity follows immediately as soon as $m(u)$ is shown to be nonconstant on $(0,\infty)$ (for instance via a strong-field growth bound $m(u)\to\infty$ as $u\to\infty$; heuristically, shifting around the classical minimum $\phi_0=(u/(4\lambda))^{1/3}$ yields $m(u)\asymp\lambda^{1/6}u^{1/3}$).
+\item \emph{Analyticity across $u=0$ in the symmetric phase, temperature analyticity, and higher masses.} Extending real analyticity across $u=0$ in the symmetric phase requires a complex zero-free disc around $u=0$ (unavailable from Lee--Yang alone). Joint analyticity in the temperature parameter $c$ for planar Ising scaling limits, analyticity of higher isolated particle masses $m_2(u),m_3(u),\dots$ (where simple multiplicity is not known in general), and $\phi^4_3$ at or below $\mu_c(\lambda)$ remain open.
+\end{itemize}
+
+\section{Complex-field analyticity and continuity of the mass gap}\label{sec:complex}
+
+In this section we prove that for every model in Theorem~\ref{thm:main}, all continuum $n$-point connected Schwinger functions extend analytically in the external field parameter $u$ to the entire open right half-plane $\mathbb H_+:=\{u\in\C:\operatorname{Re}u>0\}$, that the Euclidean time-slice pair correlation $k_u(n)$ is analytic on $\mathbb H_+$ with uniform exponential decay on compact subsets, and that the mass gap $m(u)$ is nondecreasing and locally H\"older-$1/2$ continuous on $(0,\infty)$.
+
+\subsection{Two-constants lemma on a slit disc}
+We recall the elementary two-constants estimate used both here and in Section~\ref{sec:analytic} (cf.\ \cite[Lemma~2.1]{GoelLatticeAnalytic}).
+
+\begin{lemma}[Two-constants lemma]\label{cmp:two}
+Let $\Omega\subset\C$ be a domain and let $E\subset\Omega$ be a compact real interval $[a,b]$ with $a<b$. Then for every compact set $K\subset\Omega$ there is a constant $\omega_K\in(0,1]$ such that every analytic function $f:\Omega\to\C$ satisfying $|f(u)|\le M$ on $\Omega$ and $|f(u)|\le\varepsilon$ on $E$ \textup{(}with $0<\varepsilon\le M$\textup{)} obeys
+\begin{equation}\label{cmp:twobd}
+ |f(u)|\le M^{1-\omega_K}\varepsilon^{\omega_K}\qquad(u\in K).
+\end{equation}
+Moreover, when $\Omega=D(u_0,r)=\{u\in\C:|u-u_0|<r\}$ and $E=[u_0,u_0+r)$ \textup{(}a slit disc\textup{)}, every analytic function $f:D(u_0,r)\to\C$ with $|f|\le M$ on $D(u_0,r)$ and $|f|\le\varepsilon$ on $[u_0,u_0+r)$ satisfies
+\begin{equation}\label{cmp:slit}
+ |f(u_0-\epsilon)|\le M^{1-\theta(\epsilon/r)}\,\varepsilon^{\theta(\epsilon/r)},\qquad \theta(s):=1-\frac{4}{\pi}\arctan\sqrt{s}\qquad(0<\epsilon<r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \eqref{cmp:twobd}, choose a bounded domain $\Omega_0\Subset\Omega$ with smooth boundary containing $K\cup E$. Every boundary point of $\Omega_0\setminus E$ is regular for the Dirichlet problem (since $E=[a,b]$ and each component of $\partial\Omega_0$ are nondegenerate continua), so the harmonic measure $\omega(u)$ of $E$ in $\Omega_0\setminus E$ is strictly positive on $\Omega_0\setminus E$ and extends continuously to $\overline{\Omega_0}$ with $\omega\equiv1$ on $E$ and $\omega\equiv0$ on $\partial\Omega_0$. Thus $\omega_K:=\min_{u\in K}\omega(u)\in(0,1]$, and the subharmonic function $\log|f(u)|-\log M-\omega(u)\log(\varepsilon/M)$ has nonpositive boundary $\limsup$ everywhere on $\partial(\Omega_0\setminus E)$, hence is nonpositive on $\Omega_0\setminus E$ (and trivially on $E$) by the maximum principle. For \eqref{cmp:slit}, the conformal map $w=\sqrt{(u-u_0)/r}$ sends $D(u_0,r)\setminus[u_0,u_0+r)$ biholomorphically onto the upper half-disc $\mathbb D_+=\{w\in\C:|w|<1,\ \operatorname{Im}w>0\}$, taking $[u_0,u_0+r)$ to $(-1,1)$ and $u_0-\epsilon$ to $i\sqrt{\epsilon/r}$. The harmonic function
+\[
+ h(w):=1-\frac{2}{\pi}\operatorname{Arg}\!\left(\frac{1+w}{1-w}\right)\in(0,1)
+\]
+on $\mathbb D_+$ extends continuously to $1$ on $(-1,1)$ and to $0$ on $\{|w|=1,\ \operatorname{Im}w>0\}$, and satisfies $h(i\sqrt{s})=1-\frac{4}{\pi}\arctan\sqrt{s}=\theta(s)$. The subharmonic function $\log|f(u_0+rw^2)|-\log M-h(w)\log(\varepsilon/M)$ is bounded above on $\mathbb D_+$ and the boundary points $\pm1$ have harmonic measure zero, so the extended maximum principle applies (cf.\ \cite[Lemma~2.1]{GoelLatticeAnalytic}) and gives \eqref{cmp:slit}.
+\end{proof}
+
+\subsection{Lee--Yang positivity and uniform complex bounds}
+
+\begin{lemma}[Lee--Yang positivity and uniform complex Schwinger bounds]\label{cmp:ly}
+Consider any of the four model families {\rm(A)}--{\rm(D)} of Theorem~\ref{thm:main}.
+\begin{enumerate}
+\item On any finite ferromagnetic Ising graph $G=(V,E)$ with couplings $\beta_e\ge0$ and complex site fields $h=(h_y)_{y\in V}$ satisfying $\operatorname{Re}h_y>0$ for all $y\in V$, the partition function $Z_G(\beta,h)$ is nonzero and $\operatorname{Re}\langle\sigma_x\rangle_{G,\beta,h}>0$ for every $x\in V$. By the Griffiths--Simon approximation \cite{GriffithsSimon}, the same holds for the lattice $\phi^4_{2,3}$ magnetization: $\operatorname{Re}\langle\phi_x\rangle>0$ whenever $\operatorname{Re}h_y>0$ at every site.
+\item For every $n\ge1$ and any nonnegative smooth compactly supported test functions $b_1,\dots,b_n\in C_c^\infty(\R^{1+\mathfrak d})$, the continuum $n$-point connected Schwinger function $\langle X^{(u)}(b_1);\dots;X^{(u)}(b_n)\rangle_u$ extends analytically in $u$ to the entire open right half-plane $\mathbb H_+$. Moreover, for every compact set $K\subset\mathbb H_+$ and every $n\ge1$, there exists $C=C(K,n)$ such that for all nonnegative $b_1,\dots,b_n\in C_c^\infty(\R^{1+\mathfrak d})$ supported in unit balls $B_1(y_1),\dots,B_1(y_n)$ with $\|b_k\|_\infty\le1$ and all $u\in K$,
+\begin{equation}\label{cmp:unif}
+ \big|\langle X^{(u)}(b_1);\dots;X^{(u)}(b_n)\rangle_u\big|\le C(K,n)
+\end{equation}
+uniformly in the centers $y_1,\dots,y_n\in\R^{1+\mathfrak d}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Set $z_y:=e^{-2h_y}$ for $y\in V$. Since $\operatorname{Re}h_y>0$, we have $|z_y|=e^{-2\operatorname{Re}h_y}<1$ for every $y\in V$. Fix $x\in V$ and expand the Lee--Yang polynomial $P(z):=e^{-\sum_y h_y}Z_G(\beta,h)$ in $z_x$ as $P(z)=P_++z_xP_-$, where $P_\pm$ depend only on $(z_y)_{y\ne x}$. By the Lee--Yang circle theorem \cite{LeeYang}, $P(z)\ne0$ whenever $|z_y|<1$ for all $y\in V$. Holding $(z_y)_{y\ne x}$ fixed in the open unit disc and letting $z_x$ vary over $\{|z_x|<1\}$ forces $P_+\ne0$ and $|P_-/P_+|\le1$. Thus $w:=z_xP_-/P_+$ satisfies $|w|<1$, and
+\[
+ \operatorname{Re}\langle\sigma_x\rangle_{G,\beta,h}=\operatorname{Re}\frac{P_+-z_xP_-}{P_++z_xP_-}=\operatorname{Re}\frac{1-w}{1+w}=\frac{1-|w|^2}{|1+w|^2}>0.
+\]
+For finite-volume uncut lattice $\phi^4_{2,3}$ models (with standard ferromagnetic nearest-neighbor couplings and quartic single-site measures $e^{-\lambda a^{1+\mathfrak d}\phi_x^4-\frac12\mu_a a^{1+\mathfrak d}\phi_x^2}d\phi_x$, which converge to the continuum $\phi^4_2$ field by \cite{GoelPlanar} and---on periodic tori of side $1/a$---to the continuum $\phi^4_3$ field by \cite[Remark~11.5]{GoelPhi4Three}), Griffiths and Simon \cite{GriffithsSimon} express each single-site measure as a weak limit of sums of ferromagnetically coupled Ising spins; since the partition function is strictly positive on real positive fields, Hurwitz's theorem yields $Z\ne0$ on $\{\operatorname{Re}h_y>0\}$, and the harmonic minimum principle (together with $\langle\phi_x\rangle>0$ on real positive fields) gives $\operatorname{Re}\langle\phi_x\rangle>0$ whenever $\operatorname{Re}h_y>0$ at every site.
+
+(ii) We write out the argument first for the lattice Ising approximations (families (A) and (D)); the modifications for the lattice $\phi^4_2$ and $\phi^4_3$ approximations (families (B) and (C), with $a\to0$ in place of $R\to\infty$ and $X_a(b)=a^{1+\mathfrak d}\sum_x b(ax)\phi_x$) are given at the end of the proof.
+
+Fix a compact set $K\subset\mathbb H_+$ and enlarge $K$ to a compact connected convex set $K'\subset\mathbb H_+$ containing a nondegenerate real interval $[a_K,b_K]\subset(0,\infty)$ and a point $u_1\in(a_K,b_K)$ in its interior $\operatorname{int}(K')$, together with a neighborhood of $K$ of distance $2\delta_K>0$, such that $\inf_{u\in K'}\operatorname{Re}u\ge4\delta_K>0$. Let $b_1,\dots,b_n\in C_c^\infty(\R^{1+\mathfrak d})$ be nonnegative functions supported in unit balls $B_1(y_1),\dots,B_1(y_n)$ with $\|b_k\|_\infty\le1$ (we may assume $b_1\not\equiv0$). For $n=1$ there are no auxiliary $z$-variables and the Schwarz-lemma step below applies directly to $M_{\Lambda,R}(u)=\langle X_R(b_1)\rangle_{\Lambda,R,u}$ on $K'$. For $n\ge2$, on a finite periodic box $\Lambda\subset\Z^{1+\mathfrak d}$ (of side much larger than $R$ and the supports of $b_k$), consider the inhomogeneous scaled field
+\[
+ h_\Lambda(x;u,z):=\frac{1}{S}\Big(u+\sum_{k=2}^n z_k\,b_k(x/R)\Big)
+\]
+for $u\in K'$ and complex parameters $z=(z_2,\dots,z_n)$ in the polydisc $\Delta:=\{|z_k|<\delta_K/(n-1)\}$. For every $(u,z)\in K'\times\Delta$ and every $x\in\Lambda$, we have $\operatorname{Re}h_\Lambda(x;u,z)\ge3\delta_K/S>0$. By part (i), once $R\ge R_0(b_1)$ is large enough that $b_1(x/R)>0$ at some $x\in\Lambda$, the finite-volume smeared expectation
+\[
+ M_{\Lambda,R}(u,z):=\langle X_R(b_1)\rangle_{\Lambda,R,u,z}=\frac{1}{S}\sum_{x\in\Lambda}b_1(x/R)\,\langle\sigma_x\rangle_{\Lambda,R,u,z}
+\]
+is analytic on $K'\times\Delta$ and has strictly positive real part there. For any analytic function $f$ on a disc $D(w_0,\rho)\subset\C$ with $\operatorname{Re}f>0$, the map $g(w):=(f(w)-f(w_0))/(f(w)+\overline{f(w_0)})$ vanishes at $w_0$ and satisfies $|g(w)|<1$, so the Schwarz lemma $|g(w)|\le|w-w_0|/\rho$ yields
+\[
+ |f(w)|\le\frac{1+|w-w_0|/\rho}{1-|w-w_0|/\rho}\,|f(w_0)|\qquad\big(|w-w_0|<\rho\big).
+\]
+Applying this bound sequentially---first along a finite chain of discs in $\operatorname{int}(K')$ connecting $u_1$ to $u$ across a compact convex subset $K''\subset\operatorname{int}(K')$ whose interior contains $K\cup[\frac12(a_K+u_1),\frac12(u_1+b_K)]$, and then (when $n\ge2$) in each variable $z_2,\dots,z_n$ on the discs $|z_k|<\delta_K/(n-1)$ at radius $\frac12\delta_K/(n-1)$ (multiplying by at most $3$ per variable)---gives a constant $C_1=C_1(K,K'',u_1,n)$ independent of $\Lambda,R$ and $b_1,\dots,b_n$ such that
+\[
+ \big|M_{\Lambda,R}(u,z)\big|\le C_1\,M_{\Lambda,R}(u_1,0)\qquad\big((u,z)\in K''\times\tfrac12\Delta\big).
+\]
+In families (A) and (D), by translation invariance on the torus $\Lambda$,
+\[
+ M_{\Lambda,R}(u_1,0)=\Big(\frac{1}{R^{1+\mathfrak d}}\sum_{x\in\Lambda}b_1(x/R)\Big)\cdot\frac{R^{1+\mathfrak d}}{S}\langle\sigma_0\rangle_{\Lambda,R,u_1,0}.
+\]
+Because the infinite-volume Gibbs state at $u_1>0$ is unique and the scaled infinite-volume magnetization $\frac{R^{1+\mathfrak d}}{S}\langle\sigma_0\rangle_{\Z^{1+\mathfrak d},R,u_1}$ converges to the finite continuum magnetization $\mathsf m(u_1)$ as $R\to\infty$ \cite{GoelPlanar,Goel3DField}, for every $R\ge R_0$ and all sufficiently large periodic boxes $\Lambda\supset\operatorname{supp}(b_1(\cdot/R))$ we have $M_{\Lambda,R}(u_1,0)\le C_2(u_1)$ uniformly in $R,\Lambda$ and in $y_1$ (since $b_1\le\one_{B_1(y_1)}$). Notice that the polydisc radius $\delta_K/(n-1)$ and the bound $C_1C_2(u_1)$ are completely independent of the positions $y_1,\dots,y_n$.
+
+Applying the Cauchy integral formula in $z_2,\dots,z_n$ on the polydisc of radius $\frac{\delta_K}{2(n-1)}$ around $z=0$ (for $n\ge2$, or directly for $n=1$) yields, for every $u\in K''$,
+\[
+ \big|\langle X_R(b_1);\dots;X_R(b_n)\rangle_{\Lambda,R,u}\big|=\Big|\frac{\partial^{n-1}}{\partial z_2\cdots\partial z_n}\Big|_{z=0}M_{\Lambda,R}(u,z)\Big|\le C_1C_2(u_1)\Big(\frac{2(n-1)}{\delta_K}\Big)^{n-1}
+\]
+(interpreting the last factor as $1$ when $n=1$), uniformly in $R\ge R_0$, all sufficiently large $\Lambda$, and the centers $y_1,\dots,y_n$. Passing to the infinite-volume and continuum limit ($\Lambda\uparrow\Z^{1+\mathfrak d}$ first at each fixed $R$ and then $R\to\infty$ for (A) and (D)), the left-hand side converges along every real $u\in K''\cap(0,\infty)$ to the continuum connected Schwinger function $\langle X^{(u)}(b_1);\dots;X^{(u)}(b_n)\rangle_u$ \cite{GoelPlanar,Goel3DField}.
+
+For family (B) ($\phi^4_2$), part (i) holds on every finite graph; we take the finite squares $\Lambda=(-\ell,\ell)^2$ with zero boundary values of \cite[Sections~2.1 and~9]{GoelPlanar} (where zero boundary values simply add nonnegative quadratic terms to boundary single-site weights, preserving part (i)) and pass to the continuum limit $a\to0$ first at each fixed $\Lambda$, followed by $\Lambda\uparrow\R^2$. In place of torus translation invariance, Griffiths' second inequality (\cite[Section~9.1]{GoelPlanar}) implies that expectations increase with $\Lambda$, so at every fixed square $\Lambda\supset\operatorname{supp}b_1$,
+\[
+ \lim_{a\to0}M_{\Lambda,a}(u_1,0)=\E_\Lambda^{(u_1)}[X(b_1)]\le\E^{(u_1)}[X(b_1)]=\mathsf m(u_1)\int b_1\le|B_1|\,\mathsf m(u_1),
+\]
+uniformly in $\Lambda$ and $y_1$; hence $M_{\Lambda,a}(u_1,0)\le|B_1|\mathsf m(u_1)+1$ for all $a\le a_0(\Lambda,b_1)$, uniformly in $\Lambda$ and $y_1$. The Cauchy bound above therefore holds uniformly for $a\le a_0(\Lambda,b_1)$ and all $\Lambda\supset\bigcup_k\operatorname{supp}b_k$, and along every real $u\in K''\cap(0,\infty)$ the connected functions converge to $\langle X^{(u)}(b_1);\dots;X^{(u)}(b_n)\rangle_u$ as $a\to0$ then $\Lambda\uparrow\R^2$ by \cite{GRS} and \cite[Section~2.1, Corollary~2.11, and Theorem~9.1]{GoelPlanar}.
+
+For family (C) ($\phi^4_3$), we take the periodic tori $\Lambda_a$ of side $1/a$ from \cite[Remark~11.5]{GoelPhi4Three} and send $a\to0$ directly. By \cite[Remark~11.5]{GoelPhi4Three}, the magnetization on $\Lambda_a$ is translation-invariant and satisfies $0\le\langle\phi_0\rangle_{\Lambda_a,a,u_1}\le u_1\chi_a^{\mathrm{bulk}}$ with $\bar\chi:=\sup_{a\le a_0}\chi_a^{\mathrm{bulk}}<\infty$, whence $M_{\Lambda_a,a}(u_1,0)\le|B_2|u_1\bar\chi=:C_2(u_1)$ uniformly for all $a\le\min(a_0,\frac12)$ (small enough that the supports fit in $\Lambda_a$) and all $y_1$, yielding the same uniform Cauchy bound on all orders $n\ge1$. The bounds just proved for all orders $n$ give uniform integrability of all polynomial moments in $a$, upgrading the convergence in law of \cite[Remark~11.5]{GoelPhi4Three} to convergence of all cumulants along every real $u\in K''\cap(0,\infty)$.
+
+In all four families, Montel's theorem and the identity theorem (applied on the connected open set $\operatorname{int}(K'')$, which contains $K$ and a nondegenerate real subinterval around $u_1$) show that the limit extends analytically to $\operatorname{int}(K'')\supset K$ and satisfies \eqref{cmp:unif} on $K$. Exhausting $\mathbb H_+$ by compact sets gives analyticity on $\mathbb H_+$.
+\end{proof}
+
+\subsection{Analyticity of the time-slice correlation \texorpdfstring{$k_u(n)$}{k\_u(n)} and continuity of \texorpdfstring{$m(u)$}{m(u)}}
+Fix once and for all a nonnegative smooth test function $f\in C_c^\infty(\R^{1+\mathfrak d})$ with $f\not\equiv0$ and
+\begin{equation}\label{cmp:fsupp}
+ \operatorname{supp}(f)\subset\big(\tfrac18,\tfrac14\big)\times B_{1/2}(0)\subset(0,\infty)\times\R^{\mathfrak d},
+\end{equation}
+where $B_{1/2}(0)=\{y\in\R^{\mathfrak d}:|y|<\frac12\}$, so that $\operatorname{supp}(f)$ lies inside the Euclidean unit ball of $\R^{1+\mathfrak d}$. Let $(\Theta f)(t,y):=f(-t,y)$ denote its Euclidean time reflection, and let $(\tau_{(s,y)}f)(t',y'):=f(t'-s,y'-y)$ denote space-time translation. Because $\operatorname{supp}(\Theta f)\subset(-\frac14,-\frac18)\times B_{1/2}(0)$ and $\operatorname{supp}(\tau_{(|n|,y)}f)\subset(|n|+\frac18,|n|+\frac14)\times B_{1/2}(y)$, these two supports are separated by Euclidean distance at least $\frac14$ for \emph{every} $n\in\Z$ and $y\in\R^{\mathfrak d}$ (including $n=0$, $y=0$, which avoids any short-distance singularity in $\phi^4_3$).
+
+For real $u>0$, let $\cH^{(u)}$, $\Omega^{(u)}$, $H^{(u)}$, $P^{(u)}$, $M^{(u)}=((H^{(u)})^2-|P^{(u)}|^2)^{1/2}$, and $U(y)=e^{iy\cdot P^{(u)}}$ be the Osterwalder--Schrader Hilbert space, vacuum, Hamiltonian, momentum, mass operator, and spatial translation group of the continuum field $X^{(u)}$, and define the centered one-test vector
+\[
+ \Phi_u:=X^{(u)}(f)\Omega^{(u)}-\langle\Omega^{(u)},X^{(u)}(f)\Omega^{(u)}\rangle\Omega^{(u)}\in\cH^{(u)}\ominus\C\Omega^{(u)}.
+\]
+By Osterwalder--Schrader reflection positivity, the truncated pair function
+\[
+ G_u(n,y):=\langle X^{(u)}(\Theta f);\,X^{(u)}(\tau_{(|n|,y)}f)\rangle_u=\langle\Phi_u,\,e^{-|n|H^{(u)}}U(y)\Phi_u\rangle\qquad(n\in\Z,\ y\in\R^{\mathfrak d})
+\]
+has spectral representation, upon integrating over $y\in\R^{\mathfrak d}$,
+\begin{equation}\label{cmp:spec}
+ k_u(n):=\int_{\R^{\mathfrak d}}G_u(n,y)\,dy=\int_{m(u)}^\infty e^{-|n|E}\,\sigma_u(dE)\qquad(n\in\Z),
+\end{equation}
+where $\sigma_u$ is a finite nonnegative Borel measure on $[m(u),\infty)$ (the $P=0$ momentum-fiber spectral measure of $\Phi_u$). Indeed, writing $\langle\Phi_u,e^{-|n|H^{(u)}}U(y)\Phi_u\rangle=\int_{\R^{\mathfrak d}}e^{iy\cdot P}\int_{\sqrt{m(u)^2+|P|^2}}^\infty e^{-|n|E}\,\mu_u(dE,dP)$ and using the exponential decay of $G_u(n,y)$ in $y$ (proved in all four families \cite{GoelPlanar,Goel3DField,GoelPhi4Three}), Fourier inversion at $P=0$ gives \eqref{cmp:spec} with $\sigma_u([m(u),\infty))=k_u(0)<\infty$ (and by K\"all\'en--Lehmann \cite{GlimmJaffeBook,GoelUniquePhi4,GoelUniqueIsing}, $\sigma_u(dE)$ is the mass-$M^{(u)}$ K\"all\'en--Lehmann measure $\rho_u(dE)$ weighted by the strictly positive factor $|\int e^{-Ex_0}f(x)\,dx|^2/(2E)$).
+
+\begin{proposition}[Analyticity and complex exponential decay of $k_u(n)$]\label{cmp:kn}
+For each $n\in\Z$ and $y\in\R^{\mathfrak d}$, the function $u\mapsto G_u(n,y)$ extends analytically to $\mathbb H_+$. For every compact set $K\subset\mathbb H_+$ there exist constants $C_K,\nu_K>0$ such that
+\begin{equation}\label{cmp:decay}
+ |G_u(n,y)|\le C_K\,e^{-\nu_K(|n|+|y|)}\qquad(u\in K,\ n\in\Z,\ y\in\R^{\mathfrak d}).
+\end{equation}
+Consequently, for every $n\in\Z$, the integrated pair correlation $k_u(n)=\int_{\R^{\mathfrak d}}G_u(n,y)\,dy$ extends analytically to $\mathbb H_+$ and satisfies
+\begin{equation}\label{cmp:kndecay}
+ |k_u(n)|\le C'_K\,e^{-\nu_K|n|}\qquad(u\in K,\ n\in\Z).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix any compact set $K\subset\mathbb H_+$ and choose $u_0>0$ and a bounded domain $\Omega$ with $K\cup[u_0/2,2u_0]\subset\Omega\Subset\mathbb H_+$. By Lemma~\ref{cmp:ly}(ii) applied with $n=2$, $b_1=\Theta f/\|f\|_\infty$, and $b_2=\tau_{(|n|,y)}f/\|f\|_\infty$, the function $u\mapsto G_u(n,y)$ is analytic on $\mathbb H_+$ and satisfies
+\[
+ |G_u(n,y)|\le M_\Omega\qquad(u\in\Omega,\ n\in\Z,\ y\in\R^{\mathfrak d})
+\]
+with $M_\Omega$ independent of $(n,y)$. On the real interval $E=[u_0/2,2u_0]$, the Griffiths--Hurst--Sherman inequality \cite{GHS} (valid for all four families via lattice Ising and Griffiths--Simon approximations \cite{GriffithsSimon}) gives $0\le G_u(n,y)\le G_{u_0/2}(n,y)$ for every $u\in E$ (since $\Theta f\ge0$ and $\tau_{(|n|,y)}f\ge0$). Because the continuum theory at $u_0/2$ has a mass gap $m(u_0/2)>0$ and exponential decay of truncated pair correlations \cite{GoelPlanar,Goel3DField,GoelPhi4Three} (and $\operatorname{dist}(\operatorname{supp}\Theta f,\operatorname{supp}\tau_{(|n|,y)}f)\ge\frac14$), there exist $C_0,\nu>0$ depending only on $u_0$ and $f$ such that
+\[
+ 0\le G_u(n,y)\le G_{u_0/2}(n,y)\le C_0\,e^{-\nu(|n|+|y|)}\qquad(u\in E,\ n\in\Z,\ y\in\R^{\mathfrak d}).
+\]
+Applying Lemma~\ref{cmp:two} \eqref{cmp:twobd} \emph{pointwise} to $u\mapsto G_u(n,y)$ on $\Omega$ with $E=[u_0/2,2u_0]$ yields
+\[
+ |G_u(n,y)|\le (M_\Omega+C_0)\,e^{-\omega_K\nu(|n|+|y|)}\qquad(u\in K,\ n\in\Z,\ y\in\R^{\mathfrak d}),
+\]
+which is \eqref{cmp:decay} with $\nu_K:=\omega_K\nu>0$. By \eqref{cmp:decay}, the integral $k_u(n)=\int_{\R^{\mathfrak d}}G_u(n,y)\,dy$ converges absolutely and uniformly on every compact subset $K\subset\mathbb H_+$, so $u\mapsto k_u(n)$ is analytic on $\mathbb H_+$ and satisfies \eqref{cmp:kndecay}.
+\end{proof}
+
+\begin{proposition}[Monotonicity and H\"older-$1/2$ continuity of $m(u)$]\label{cmp:cont}
+On $(0,\infty)$, the mass gap $u\mapsto m(u)$ is nondecreasing and continuous. Specifically, for every $u_0>0$ and $r\in(0,u_0)$,
+\begin{equation}\label{cmp:holder}
+ \Big(1-\frac{4}{\pi}\arctan\sqrt{\frac{\epsilon}{r}}\Big)\,m(u_0)\le m(u_0-\epsilon)\le m(u_0)\qquad(0<\epsilon<r).
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \cite[Theorem~1.1]{GoelUniquePhi4} (families (B), (C)) and \cite[Theorem~1.1]{GoelUniqueIsing} (families (A), (D)), for every $u>0$ the bottom $m(u)$ of $\sigma(M^{(u)}|_{\cH^{(u)}\ominus\C\Omega^{(u)}})$ is an isolated eigenvalue created from the vacuum by the field $X^{(u)}$, so its K\"all\'en--Lehmann weight $\rho_u(\{m(u)\})$ is strictly positive. Since $f\ge0$ and $f\not\equiv0$, the factor $|\int e^{-m(u)x_0}f(x)\,dx|^2>0$ is strictly positive as well, whence $\sigma_u(\{m(u)\})>0$. It follows from \eqref{cmp:spec} that
+\begin{equation}\label{cmp:mchar}
+ m(u)=\lim_{n\to\infty}-\frac{1}{n}\log k_u(n)=\inf_{n\ge0}\Big(-\log\frac{k_u(n+1)}{k_u(n)}\Big)\qquad(u>0),
+\end{equation}
+where the second equality holds because $n\mapsto\log k_u(n)$ is convex by H\"older's inequality applied to \eqref{cmp:spec}.
+
+For $0<u_1\le u_2$, the GHS inequality gives $0\le G_{u_2}(n,y)\le G_{u_1}(n,y)$ for all $(n,y)$, hence $0<k_{u_2}(n)\le k_{u_1}(n)$ for all $n\ge0$, and \eqref{cmp:mchar} yields $m(u_1)\le m(u_2)$. Since each map $u\mapsto -\log(k_u(n+1)/k_u(n))$ is continuous on $(0,\infty)$ by Proposition~\ref{cmp:kn}, \eqref{cmp:mchar} exhibits $m(u)$ as an infimum of continuous functions, hence upper semicontinuous; combined with monotonicity, $m(u)$ is right-continuous on $(0,\infty)$.
+
+For left-continuity and \eqref{cmp:holder}, fix $u_0>0$ and $r\in(0,u_0)$ so that $\overline{D(u_0,r)}\subset\mathbb H_+$. By Proposition~\ref{cmp:kn}, there is a constant $M$ independent of $n$ such that $|k_u(n)|\le M$ for all $u\in\overline{D(u_0,r)}$ and all $n\ge0$. On the real slit $[u_0,u_0+r)$, monotonicity gives $0\le k_u(n)\le k_{u_0}(n)\le k_{u_0}(0)\,e^{-m(u_0)n}$. Applying Lemma~\ref{cmp:two} \eqref{cmp:slit} to $k_u(n)$ on $D(u_0,r)$ gives, for every $0<\epsilon<r$ and every $n\ge0$,
+\[
+ k_{u_0-\epsilon}(n)\le (M+k_{u_0}(0))\,e^{-\theta(\epsilon/r)\,m(u_0)\,n}.
+\]
+Taking $-\frac{1}{n}\log$ and letting $n\to\infty$ yields $m(u_0-\epsilon)\ge\theta(\epsilon/r)\,m(u_0)$, proving \eqref{cmp:holder} and continuity of $m$ on $(0,\infty)$.
+\end{proof}
+
+\section{Uniform local spectral gap above \texorpdfstring{$m(u_0)$}{m(u\_0)}}\label{sec:gap}
+
+The goal of this section is to prove that the upper mass gap above the lightest particle does not close as $u\to u_0$:
+
+\begin{proposition}[Uniform local upper mass gap]\label{gap:main}
+Let $u_0>0$ in any of the four model families {\rm(A)}--{\rm(D)} of Theorem~\ref{thm:main}. There exist $\delta_1\in(0,u_0)$ and $\kappa>0$ such that for every $u\in[u_0-\delta_1,u_0+\delta_1]$,
+\begin{equation}\label{gap:eq}
+ \sigma\big(M^{(u)}\big|_{\cH^{(u)}\ominus\C\Omega^{(u)}}\big)\cap\big(m(u),\,m(u)+3\kappa\big)=\emptyset.
+\end{equation}
+\end{proposition}
+
+Throughout this section we fix $u_0>0$ and a compact interval $I=[u_-,u_+]\subset(0,\infty)$ containing $u_0$ in its interior, chosen small enough that $m(u_0)<2m(u_-)$, which is possible by Proposition~\ref{cmp:cont}. By Proposition~\ref{cmp:cont}, $m(u)\ge m(u_-)>0$ for all $u\in I$.
+
+\subsection{Uniform mixing, cluster, and kernel inputs on \texorpdfstring{$I$}{I}}\label{gap:inputs}
+We first record that the mixing, cluster, and kernel estimates from \cite{GoelHighTemp,GoelPlanar,Goel3DField,GoelPhi4Three} hold with uniform constants as $u$ varies over the compact interval $I=[u_-,u_+]\subset(0,\infty)$.
+
+\begin{itemize}[leftmargin=*]
+\item \emph{Family {\rm(B)} \textup{(}$\phi^4_2$ with any $\mu\in\R$, $\lambda>0$\textup{)}:} For $\mu$ above the critical mass, \cite[Corollary~2.11]{GoelPlanar} establishes uniform mixing with pinned spins \textup{(H2)} with the \emph{same} constants for all $u\in\R$. For general $\mu\in\R$, \cite[Theorem~9.1, Section~9.6, and Lemma~3.3]{GoelPlanar} establish \textup{(H1)--(H5)} with constants controlled by $1/u_-$, $u_+$, and the positive mass gap $m(u)\ge m(u_-)>0$ (via \cite[Lemma~9.7]{GoelPlanar}), hence uniformly on $I$. By the sharp-time Markov property in two dimensions \cite{GRS}, we work directly on the continuum row space $\cH^{(u)}=L^2(\pi^{(u)})$ (with row gap $\nu_0=m(u_-)>0$).
+\item \emph{Family {\rm(C)} \textup{(}$\phi^4_3$ with $\mu>\mu_c(\lambda)$\textup{)}:} For the cut-model lattice approximations $\Pp_a^u$ ($a=2^{-n}\to0$) of \cite[Sections~6 and~7]{GoelPhi4Three}, \cite[Theorem~5.1, Lemma~7.1, Proposition~7.3, and Lemma~7.4]{GoelPhi4Three} establish \textup{(H1)--(H5)} and the interior-tilted comparison \cite[(7.2)]{GoelPhi4Three} with uniform constants on $I$ for all $a\le a_1(I)$. In particular, the lattice row gap is the rate $\nu_0=\nu>0$ of \cite[Theorem~5.1]{GoelPhi4Three}, which does not depend on $u$. We fix a nonprincipal ultrafilter along $a=2^{-n}\to0$ and work on the lattice row spaces $\mathcal K_a^{(u)}=L^2(\pi_a^{(u)})$ and their ultraproduct $\mathcal K^{(u)}\supset\cH^{(u)}$ as in \cite[Sections~6 and~7]{GoelPhi4Three}.
+\item \emph{Family {\rm(A)} \textup{(}2D Ising, $\beta=\beta_c+c/R$, $h=uR^{-15/8}$, fixed $c\in\R$\textup{)}:} By rescaling the unit of length ($R=|c|R'$, $u'=u|c|^{-15/8}$) when $c\ne0$, we may assume $c\in\{-1,0,1\}$ (which multiplies $m$ and $u$ by positive constants). Inspection of \cite[Proposition~6.4 and Theorem~7.7]{GoelPlanar} (in particular \cite[Lemma~7.5 and Proposition~7.6]{GoelPlanar}, where the constants depend on $u$ only through $u\le u_+$ and division by $u/2$) shows that uniform pinned mixing \textup{(H2)} and the kernel and row-gap bounds hold with uniform constants $(C,\nu,d_0,M_0,\nu_0)$ for all $u\in I$ and $R\ge R_0(I)$.
+\item \emph{Family {\rm(D)} \textup{(}3D Ising, $h=u/S$\textup{)}:}
+  \begin{itemize}
+  \item \emph{Above and at $T_c$ \textup{(}$\beta\uparrow\beta_c$ or $\beta=\beta_c$\textup{)}:} For $\beta\uparrow\beta_c$, \cite[Section~13, item~(C) in regime~(i)]{Goel3DField} shows that the pinned-mixing estimate of \cite{GoelHighTemp} holds for every $u$ with the same constants as at $u=0$ (by \cite[Lemma~14.5]{Huang}). At $\beta=\beta_c$, inspection of \cite[Theorem~3.1]{GoelStable} (where \cite[(3.2)]{GoelStable} depends on $u$ only through $|u|\le u_+$, while GHS bounds $J^{(u)}(z)\le J^{(u_-)}(z)$ in \cite[(3.4)]{GoelStable}, giving a common unpinned rate $\nu_0\in(0,m(u_-))$ and threshold $R_0(I)$ for all $u\in I$), \cite[Lemma~11.1]{Goel3DField} (which depends on $u$ only through this unpinned rate), and \cite[Section~12]{Goel3DField} (where \cite[(12.1)--(12.2)]{Goel3DField} depend on $u$ only through $u^2\le u_+^2$) shows that all constants in \cite[Sections~11--13]{Goel3DField} are uniform on $I$.
+  \item \emph{Below $T_c$ \textup{(}$\beta\downarrow\beta_c$\textup{)}:} In \cite[Sections~2--7]{Goel3DField}, uniform mixing for all pins is replaced by unpinned weak mixing \cite[Theorem~2.4]{Goel3DField}, good-pins mixing \cite[Proposition~3.6]{Goel3DField}, and exponential rareness of bad pins \cite[Proposition~3.7]{Goel3DField}. Inspection of \cite[Lemma~2.2 and Proposition~2.3]{Goel3DField} (whose choice of $\lambda_0$ depends only on $u\le u_+$, while steps 1 and 3 divide only by $u/2$ and $u/10$) shows that \cite[Theorem~2.4, Propositions~3.1, 3.6, 3.7, Corollary~4.4, and Sections~6 and~7(a)]{Goel3DField} hold with \emph{uniform} constants on $I$, yielding a uniform lattice row gap $\nu_0>0$ (\cite[Corollary~4.4]{Goel3DField}), a uniform unpinned conditional-density bound $M_0<\infty$ (\cite[Proposition~3.1(i)]{Goel3DField}), uniform cluster estimates (\cite[Lemma~6.1, Propositions~6.2 and~6.5, and Corollary~6.6]{Goel3DField}), and the embedding $\cH^{(u)}\subset\mathcal K^{(u)}$ together with \textup{(H5)(b)} (\cite[Section~7(a)]{Goel3DField}).
+  \end{itemize}
+\end{itemize}
+
+For family (B), we work directly on the continuum row Hilbert space $\mathcal K^{(u)}=\cH^{(u)}=L^2(\pi^{(u)})$ (dropping the lattice index $R$). For families (A), (C), and (D), we fix a nonprincipal ultrafilter along the lattice limit ($R\to\infty$ for (A) and (D), or $a=2^{-n}\to0$ for (C), written uniformly as $R\to\infty$ below) and work with the lattice row Hilbert spaces $\mathcal K_R^{(u)}=L^2(\pi_R^{(u)})$, the row transfer semigroups $e^{-tH_R^{(u)}}$, and the ultraproduct space $\mathcal K^{(u)}$ containing the physical Hilbert space $\cH^{(u)}$ as in \cite[Section~4]{GoelHighTemp}, \cite[Section~7(a)]{Goel3DField}, and \cite[Sections~6 and~7]{GoelPhi4Three}. In all four families, $E_B^{(u)}$ denotes conditional expectation onto the $\sigma$-algebra of the field/spins in the spatial region $B\subset\R^{\mathfrak d}$ at time zero, and $\varphi_*\in\mathcal G_A$ is a fixed Gevrey cutoff as in \cite[Section~6]{GoelHighTemp} with $\varphi_*\equiv1$ on $[m(u_-),\frac72 m(u_+)]$ and $\operatorname{supp}\varphi_*\subset(0,4m(u_+))$.
+
+\subsection{Uniform static one-particle localization below \texorpdfstring{$2m$}{2m}}
+For $\rho\ge1$, define the translation-averaged localization operator on $\cH^{(u)}\ominus\C\Omega^{(u)}$ by
+\[
+ \mathcal T_\rho^{(u)}:=\int_{\R^{\mathfrak d}}U(x)\,\varphi_*(H^{(u)})\,E_{B(0,\rho)}^{(u)}\,\varphi_*(H^{(u)})\,U(x)^*\,dx,
+\]
+where $B(0,\rho)\subset\R^{\mathfrak d}$ is the spatial ball of radius $\rho$ centered at $0$. In the direct-integral decomposition $\cH^{(u)}\ominus\C\Omega^{(u)}\simeq\int_{\R^{\mathfrak d}}^\oplus\mathfrak h^{(u)}(P)\,dP$ with respect to the spatial momentum $P^{(u)}$ (\cite[Section~6.1]{GoelHighTemp} and \cite[Section~9]{Goel3DField}), $\mathcal T_\rho^{(u)}$ is fibered by nonnegative bounded operators $\mathcal T_\rho^{(u)}(P)$ on $\mathfrak h^{(u)}(P)$, and $P\mapsto\mathcal T_\rho^{(u)}(P)$ is norm-continuous in the natural momentum-fiber identification $\mathfrak h^{(u)}(P)\simeq\mathfrak h^{(u)}$ generated by the boosts (\cite[Lemma~6.2]{GoelHighTemp} and \cite[Section~9]{Goel3DField}).
+
+\begin{lemma}[Static one-particle uniform localization below $2m$]\label{gap:loc}
+Fix $y\in(m(u_0),2m(u_-))$ and $y'\in(y,2m(u_-))$. There exist $\rho\ge1$ and $c>0$, depending only on $I$, $y$, $y'$, and the uniform mixing/cluster constants on $I$, such that for every $u\in I$ and every unit vector $v\in\cH^{(u)}\ominus\C\Omega^{(u)}$ in the spectral subspace $H^{(u)}\le y$,
+\begin{equation}\label{gap:Tlb}
+ \langle v,\,\mathcal T_\rho^{(u)}v\rangle\ge c.
+\end{equation}
+Consequently, whenever $s_+>0$ and $\delta_0>0$ satisfy $\sqrt{s_+^2+\delta_0^2}\le y$, every $u\in I$, every $|P|\le\delta_0$, and every unit vector $\psi\in\mathfrak h^{(u)}$ in the spectral subspace $M^{(u)}\le s_+$ satisfy
+\begin{equation}\label{gap:Tfiber}
+ \langle\psi,\,\mathcal T_\rho^{(u)}(P)\,\psi\rangle\ge c.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a Gevrey cutoff $\varphi_y\in\mathcal G_A$ equal to $1$ on $[m(u_-),y]$ and supported in $(0,y+\epsilon)$ with $y+\epsilon<y'$. Let $u\in I$ and let $v\in\cH^{(u)}\ominus\C\Omega^{(u)}$ be a unit vector with $H^{(u)}\le y$. For any $\eta\in(0,\frac14)$, since $E_{B(0,r_0)}^{(u)}v\to v$ as $r_0\to\infty$ for $v\in\cH^{(u)}$ (\cite[Lemma~5.10(iii)]{GoelHighTemp}), choose $r_0\ge1$ and $w:=E_{B(0,r_0)}^{(u)}v\in E_{B(0,r_0)}^{(u)}\mathcal K^{(u)}\ominus\C\Omega^{(u)}$ with $\|v-w\|\le\eta$, and set
+\[
+ v':=\frac{\varphi_y(H^{(u)})w}{\|\varphi_y(H^{(u)})w\|}\in\cH^{(u)}\ominus\C\Omega^{(u)}
+\]
+(by \textup{(H5)(b)}). Since $\varphi_y(H^{(u)})v=v$, we have $\|\varphi_y(H^{(u)})w-v\|\le\eta$, so $v'$ is a unit vector in the spectral subspace $H^{(u)}\le y+\epsilon<y'$ with $\|v-v'\|\le3\eta$. By Gevrey quasi-locality (\cite[Lemma~3.1]{GoelHighTemp}; \cite[Lemma~6.1]{Goel3DField} below $T_c$), $\|(1-E_{B(0,r_0+s)}^{(u)})v'\|\le C(r_0)e^{-c\sqrt s}$ for all $s\ge1$. Thus, choosing the top scale $\sigma_1$ of the static tower below large enough after $r_0$ that $C(r_0)e^{-c\sigma_1^{1/8}}\le e^{-\sigma_1^{1/20}}$ and $C_3(r_0+\sigma_1^{1/4})\le e^{\sigma_1^{\alpha_0}}$ (with $\alpha_0=1/100$ and $C_3$ from \cite[Section~6.4]{GoelHighTemp}), the vector $v'$ is a localized state of \cite[Section~6.4]{GoelHighTemp} on $B(0,r_1)$ ($r_1:=r_0+\sigma_1^{1/4}$) of size at most $2$.
+
+Let $\nu_0\in(0,m(u_-)]$ be the uniform row-gap lower bound on $I$ from Section~\ref{gap:inputs}. We apply the maps of \cite[Section~6]{GoelHighTemp} with its energy parameter equal to $m(u_+)$ and $n_0:=\lfloor 6m(u_+)/\nu_0\rfloor\ge6$ (uniform on $I$; note $y'<2m(u_-)\le2m(u_+)<3m(u_+)$). Fix a single scale $L_*\ge L_0$ (depending only on the uniform constants on $I$, $y,y',\nu_0$, and $\mathfrak d$), large enough that $C_3L_*^3\le e^{L_*^{\alpha_0}}$ and that the tower energy-inflation factors $\prod(1+1/\log\sigma_i)^C$ keep all energies in the tower below $\frac72 m(u_+)$, where $\varphi_*\equiv1$. Construct the static multiscale tower $\sigma_1>\dots>\sigma_J=L_*^3>L_*$ by setting $\sigma_{J-k}:=L_*^{3\cdot 2^k}$ with $J$ large enough that $\sigma_1$ exceeds the threshold above; then $\sigma_{i+1}=\sigma_i^{1/2}$, $e^{\sigma_{i+1}^{\alpha_0}}\ge C_3\sigma_i$ for large $L_*$, and $\sum_{i=1}^J 1/\log\sigma_i\le 2/(3\log L_*)$, so the conditions of \cite[Section~6.4 and Lemma~6.12]{GoelHighTemp} hold (for 3D Ising below $T_c$, using \cite[Sections~6 and~9]{Goel3DField}). Because $C_3\sigma_J\le e^{L_*^{\alpha_0}}$, the final step $S_{L_*}$ fits inside a single cell of scale $L_*$, and \cite[Lemma~6.7(v)]{GoelHighTemp} supplies the truncation $|z-z^{(s)}|\le C_7\sigma_s$ required by \cite[Lemma~6.12]{GoelHighTemp}. Let $Y_J:=S_{\sigma_J}\cdots S_{\sigma_1}$ and decompose
+\[
+ Y_Jv'=W_1v'+W_2v'
+\]
+into the unsplit ($k=1$) and split ($k\ge2$) tensor sectors.
+
+On the split sector $W_2v'$, the splitting map lands in $\bigoplus_{k\ge2}(\cH^{(u)})^{\otimes k}$ by \textup{(H5)(b)} (\cite[Section~3]{GoelPlanar}, \cite[Section~7(a)]{Goel3DField}, and \cite[Lemma~7.4]{GoelPhi4Three}) and is occupied up to $O(e^{-cL_*^{3/20}})$ (\cite[Section~6.3, Lemma~6.7(iv), and proof of Lemma~6.8(iii)]{GoelHighTemp}): letting $\Pi$ denote the orthogonal projection onto $\bigoplus_{k\ge2}(\cH^{(u)}\ominus\C\Omega^{(u)})^{\otimes k}$, we have $\|(1-\Pi)W_2v'\|\le Ce^{-cL_*^{3/20}}$, and on $\Pi W_2v'$ every tensor factor satisfies $H_i\ge m(u)\ge m(u_-)$, whence $H_1+\dots+H_k\ge 2m(u_-)>y'$. Choosing a Gevrey cutoff $\psi_y\in\mathcal G_A$ equal to $1$ on $[m(u_-),y+\epsilon]$ with $\operatorname{supp}\psi_y\subset(0,y']$, we have $\psi_y(H^{(u)})v'=v'$ and $\psi_y(H_1+\dots+H_k)\Pi W_2v'=0$; by \cite[Lemma~6.7(iii)]{GoelHighTemp} (whose error constants depend only on the uniform constants on $I$ and on $y,y',\nu_0$, not on $r_0,r_1,\sigma_1,$ or $J$),
+\[
+ \|W_2v'\|\le\big\|W_2v'-\psi_y(H_1+\dots+H_k)W_2v'\big\|+\|(1-\Pi)W_2v'\|\le C_a L_*^{-1/2}.
+\]
+By \cite[Lemma~6.7(ii)]{GoelHighTemp}, $\|W_1v'\|^2+\|W_2v'\|^2=1+O(L_*^{-1/2})$, whence $\|W_1v'\|^2=1+O(L_*^{-1/2})$ uniformly in $u\in I$, $r_0$, and $\sigma_1$.
+
+Applying the scale-$L_*$ step to $W_1v'$ (whose split part is likewise $O(L_*^{-1/2})$ by the same energy argument), \cite[Lemma~6.8(ii)]{GoelHighTemp} yields
+\[
+ W_1v'=S_{L_*,1}^+(S_{L_*,1}W_1v')+O(L_*^{-1/2})=\Xi g+O(L_*^{-1/2}),
+\]
+where $\Xi g=\sum_{z\in L_*\Z^{\mathfrak d}}\varphi_*(H^{(u)})E_{B(z,C'L_*)}^{(u)}g_{z,\zeta}$ with $\sum\|g_{z,\zeta}\|^2\le 2C$. Applying \cite[Lemma~6.12]{GoelHighTemp} to $Y_J^+$ gives $Y_J^+\Xi g=\sum_{z\in L_*\Z^{\mathfrak d}}\varphi_*(H^{(u)})E_{B(z,C'L_*)}^{(u)}g'_z+O(L_*^{-1})$ with $\sum\|g'_z\|^2\le 2C$. Moving $Y_J$ to the right via \cite[Lemma~6.8(iii)]{GoelHighTemp} and using Cauchy--Schwarz together with $E_{B(z,C'L_*)}^{(u)}\le E_{B(x,\rho)}^{(u)}$ for $|x-z|\le 1$ and $\rho:=C'L_*+2$ gives
+\[
+ \|W_1v'\|^2=\langle Y_Jv',\Xi g\rangle+O(L_*^{-1/2})\le|\langle v',Y_J^+\Xi g\rangle|+C_bL_*^{-1/2}\le C_c\,\langle v',\mathcal T_\rho^{(u)}v'\rangle^{1/2}+C_bL_*^{-1/2},
+\]
+with $C_b,C_c$ independent of $u\in I$, $r_0$, $\sigma_1$, and $\eta$. Choosing $L_*$ once so that $\|W_1v'\|^2\ge\frac12$ and $C_bL_*^{-1/2}\le\frac14$ fixes $\rho=C'L_*+2$ and gives $\langle v',\mathcal T_\rho^{(u)}v'\rangle\ge(4C_c)^{-2}=:c>0$. Letting $\eta\downarrow0$ yields \eqref{gap:Tlb}.
+
+For \eqref{gap:Tfiber}, given $|P_0|\le\delta_0$ and a unit vector $\psi\in\mathfrak h^{(u)}$ with $M^{(u)}\le s_+$, let $v_\epsilon$ be the wavepacket with momentum fiber $\phi_\epsilon(P)\psi$, where $|\phi_\epsilon|^2$ is a smooth probability density supported in $B_\epsilon(P_0)\cap B_{\delta_0}(0)$. Every momentum $P$ in the support of $\phi_\epsilon$ satisfies $\sqrt{M^{(u)2}+|P|^2}\le\sqrt{s_+^2+\delta_0^2}\le y$, so $H^{(u)}\le y$ on $v_\epsilon$. Applying \eqref{gap:Tlb} to $v_\epsilon$ and letting $\epsilon\downarrow0$ (using norm-continuity of $P\mapsto\mathcal T_\rho^{(u)}(P)$) gives \eqref{gap:Tfiber}.
+\end{proof}
+
+\subsection{Uniform Hilbert--Schmidt finite-rank approximation near \texorpdfstring{$u_0$}{u\_0}}
+Fix $s_0:=2\lceil\max(1,d_0)\rceil$ (where $d_0$ is the uniform mixing distance threshold of \textup{(H2)} on $I$, so that $s_0/2\in\N$ is an exact lattice row time for all $R\in\N$ and $a=2^{-n}$ and satisfies $s_0/2\ge\max(1,d_0)$) and the spatial ball $B:=B(0,\rho)\subset\R^{\mathfrak d}$ with $\rho$ from Lemma~\ref{gap:loc}. For families (A), (C), and (D), define the lattice row operator $K_R^{(u)}:=e^{-s_0H_R^{(u)}}E_B^{(u)}$ on $\mathcal K_R^{(u)}=L^2(\pi_R^{(u)})$ (with $R$ denoting $a^{-1}=2^n$ for family (C)) and let $K^{(u)}:\mathcal K^{(u)}\to\cH^{(u)}$ be its ultraproduct limit (\cite[Lemma~4.1]{GoelHighTemp} and \cite[Sections~6 and~7]{GoelPhi4Three}). For family (B), we work directly with $K^{(u)}:=e^{-s_0H^{(u)}}E_B^{(u)}$ on $\cH^{(u)}=L^2(\pi^{(u)})$ (dropping the index $R$ in the proof below).
+
+\begin{lemma}[Uniform Hilbert--Schmidt approximation near $u_0$]\label{gap:hs}
+For every $\varepsilon>0$ there exist $N\ge1$ and bounded smooth local functionals $\tilde g_1,\dots,\tilde g_N$ \textup{(}depending on finitely many smeared field averages in a bounded region of $\R^{1+\mathfrak d}$ at positive times, orthonormal in $\cH^{(u_0)}$\textup{)} such that, letting $\Pi_{N,R}^{(u)}v:=\sum_{a=1}^N\langle\tilde g_a\Omega_R^{(u)},v\rangle\,\tilde g_a\Omega_R^{(u)}$ on $\mathcal K_R^{(u)}$ \textup{(}with $\Pi_N^{(u)}$ its ultraproduct limit on $\mathcal K^{(u)}$, or its continuum version on $\cH^{(u)}$ for family {\rm(B)}\textup{)},
+\begin{equation}\label{gap:hsbd}
+ \limsup_{u\to u_0}\,\limsup_{R\to\infty}\big\|(1-\Pi_{N,R}^{(u)})K_R^{(u)}\big\|_{\mathrm{HS}}^2\le\varepsilon^2,
+\end{equation}
+and consequently $\limsup_{u\to u_0}\|(1-\Pi_N^{(u)})K^{(u)}\|_{\mathrm{HS}}^2\le\varepsilon^2$.
+\end{lemma}
+\begin{proof}
+We write out the proof with the lattice index $R$ (families (A), (C), and (D), writing $R=a^{-1}=2^n$ and $\Pp_R^{(u)}=\Pp_a^u$ for the cut models of family (C)); for family (B) the same five steps hold directly in the continuum state $\Pp^{(u)}$ without $R$ (taking the continuum limit of \cite[Corollary~2.11 and Theorem~9.1]{GoelPlanar}). Throughout, $\Pp_R^{(u)}$ denotes the infinite-volume Euclidean measure at parameter $u\in I$ and scale $R$.
+
+\emph{Step 1: Uniform Hilbert--Schmidt tail decay.} Set $A_R^{(u)}:=e^{-(s_0/2)H_R^{(u)}}E_B^{(u)}$ and let $B':=B(0,\rho+r)$ for $r\ge1$. By Markov symmetry, $A_R^{(u)}$ is an integral operator with nonnegative kernel $a_R^{(u)}(\sigma_{s_0/2},\sigma_B)$ equal to the conditional density of the spins/field in $\{0\}\times B$ given the entire row $\sigma_{s_0/2}$ at time $s_0/2$.
+\begin{itemize}[leftmargin=*]
+\item Under uniform pinned mixing \textup{(H2)} (all cases except 3D Ising below $T_c$, using \cite[Lemma~11.1]{Goel3DField} for 3D Ising at $\beta=\beta_c$ and \cite[Lemma~7.4]{GoelPhi4Three} for (C)), since $s_0/2\ge d_0$ we have $0\le a_R^{(u)}(\sigma_{s_0/2},\sigma_B)\le M_0$ everywhere and $|a_R^{(u)}-E_{B'}a_R^{(u)}|\le C_1 M_0 e^{-\nu r}$ uniformly in $R\ge R_0(I)$ and $u\in I$. Hence $\|A_R^{(u)}\|_{\mathrm{HS}}\le M_0^{1/2}$ and $\|(1-E_{B'})A_R^{(u)}\|_{\mathrm{HS}}\le C_1 M_0 e^{-\nu r}$ uniformly in $R$ and $u\in I$.
+\item For 3D Ising below $T_c$, \cite[Proposition~3.1(i)]{Goel3DField} bounds $0\le a_R^{(u)}(\sigma_{s_0/2},\sigma_B)\le M_0$ everywhere (even on bad pins, since $\{0\}\times B$ is covered by finitely many cubes of side $1$ at distance $s_0/2\ge\frac12$ from the time-$s_0/2$ row!). On good pins ($\sigma_{s_0/2}\notin\mathcal B_d$, $d\asymp r$), \cite[Proposition~3.6]{Goel3DField} gives $|a_R^{(u)}-E_{B'}a_R^{(u)}|\le C_1 M_0 e^{-c_1 r}$; on bad pins, \cite[Proposition~3.7(i)]{Goel3DField} gives $\Pp_R^{(u)}(\mathcal B_d)\le e^{-c_2 r}$. Squaring and integrating yields
+\[
+ \|(1-E_{B'})A_R^{(u)}\|_{\mathrm{HS}}^2\le (C_1M_0e^{-c_1r})^2+4M_0^2e^{-c_2r},
+\]
+again decaying exponentially in $r$ uniformly in $R\ge R_0(I)$ and $u\in I$.
+\end{itemize}
+The exact same bounds hold for $K_R^{(u)}=e^{-(s_0/2)H_R^{(u)}}A_R^{(u)}$ (with $s_0$ in place of $s_0/2$). Fix $r\ge1$ once so that, for $\delta:=\frac{\varepsilon}{4(M_0^{1/2}+1)}$,
+\begin{equation}\label{gap:tail}
+ \big\|(1-E_{B'})A_R^{(u)}\big\|_{\mathrm{HS}}\le\delta,\qquad \big\|(1-E_{B'})K_R^{(u)}\big\|_{\mathrm{HS}}\le\delta\qquad(u\in I,\ R\ge R_0(I)).
+\end{equation}
+
+\emph{Step 2: Operator-norm factoring at $u_0$.} At the single parameter $u_0$, by finite readings (\cite[Lemma~4.1]{GoelHighTemp}, \cite[Lemmas~4.5 and~8.3]{GoelPlanar}, \cite[Section~5 and Lemma~12.1]{Goel3DField}, \cite[Proposition~6.7]{GoelPhi4Three}), there exist $N\ge1$ and bounded smooth local functionals $\tilde g_1,\dots,\tilde g_N$ (orthonormal in $\cH^{(u_0)}$, depending on smeared field values in a fixed bounded region of $(0,\infty)\times\R^{\mathfrak d}$, whose conditional expectations onto row zero are denoted by the same symbols when acting in $\mathcal K_R^{(u)}$) such that the finite-rank approximation $\Pi_{N,R}^{(u_0)}$ satisfies
+\[
+ \limsup_{R\to\infty}\big\|(1-\Pi_{N,R}^{(u_0)})\,e^{-(s_0/2)H_R^{(u_0)}}E_{B'}^{(u_0)}\big\|_{\mathrm{op}}\le\delta.
+\]
+(For family (B) directly in continuum $\cH^{(u_0)}$, $K^{(u_0)}$ is Hilbert--Schmidt and the bound holds directly without $R$.) Factoring $K_R^{(u_0)}=e^{-(s_0/2)H_R^{(u_0)}}A_R^{(u_0)}$ and using the Hilbert--Schmidt ideal inequality $\|XY\|_{\mathrm{HS}}\le\|X\|_{\mathrm{op}}\|Y\|_{\mathrm{HS}}$ together with $\|1-\Pi_{N,R}^{(u_0)}\|_{\mathrm{op}}\to1$ (since $\tilde g_1,\dots,\tilde g_N$ are orthonormal in $\cH^{(u_0)}$), \eqref{gap:tail}, and $\|A_R^{(u_0)}\|_{\mathrm{HS}}\le M_0^{1/2}$ gives
+\begin{align}\label{gap:u0hs}
+ \limsup_{R\to\infty}\big\|(1-\Pi_{N,R}^{(u_0)})K_R^{(u_0)}\big\|_{\mathrm{HS}}
+ &\le \limsup_{R\to\infty}\big\|(1-\Pi_{N,R}^{(u_0)})e^{-(s_0/2)H_R^{(u_0)}}E_{B'}^{(u_0)}\big\|_{\mathrm{op}}\,\|A_R^{(u_0)}\|_{\mathrm{HS}} \nonumber\\
+ &\qquad+\limsup_{R\to\infty}\big\|(1-E_{B'}^{(u_0)})A_R^{(u_0)}\big\|_{\mathrm{HS}} \le (M_0^{1/2}+1)\delta=\frac{\varepsilon}{4}.
+\end{align}
+
+\emph{Step 3: Uniform $L^p$ local density convergence via interior-tilted infinite-volume laws.} Let $K_0\subset\R^{1+\mathfrak d}$ be a fixed bounded box containing $[0,s_0]\times B'$ as well as the supports of $\tilde g_a$, $\Theta\tilde g_a$, and $\tau_{s_0}\tilde g_a$ for all $a=1,\dots,N$. We claim that the Radon--Nikodym density $\rho_{K_0,R}(u):=\frac{d\Pp_R^{(u)}|_{K_0}}{d\Pp_R^{(u_0)}|_{K_0}}$ satisfies
+\begin{equation}\label{gap:lp}
+ \lim_{u\to u_0}\,\limsup_{R\to\infty}\big\|\rho_{K_0,R}(u)-1\big\|_{L^p(\Pp_R^{(u_0)})}=0\qquad(\forall\,p\in[1,\infty)),
+\end{equation}
+and the proof below holds verbatim for every bounded box $K_0\subset\R^{1+\mathfrak d}$. To avoid any boundary-magnetization blowup near $\partial\Lambda$, fix $\eta>0$ and choose a large box $\Lambda=(-\ell,\ell)^{1+\mathfrak d}\supset K_0$ with $\ell$ large depending on $K_0,I,\eta$. Instead of imposing a boundary condition on $\partial\Lambda$, define the \emph{interior-tilted infinite-volume law} $\widetilde\Pp_{\Lambda,R}^{(u)}$ by tilting the field only inside $\Lambda$:
+\[
+ \frac{d\widetilde\Pp_{\Lambda,R}^{(u)}}{d\Pp_R^{(u_0)}}:=\frac{e^{(u-u_0)X_R(\one_\Lambda)}}{Z_{\Lambda,R}(u)},\qquad Z_{\Lambda,R}(u):=\E_R^{(u_0)}\big[e^{(u-u_0)X_R(\one_\Lambda)}\big].
+\]
+Conditioned on the spins/field on $\partial\Lambda$, the law inside $\Lambda$ under $\widetilde\Pp_{\Lambda,R}^{(u)}$ is identical to that under $\Pp_R^{(u)}$ (both have homogeneous field $u$ inside $\Lambda$; for family (B), the laws of $X$ on the bounded set $\partial\Lambda$ under $\Pp^{(u)}$ and $\Pp^{(u_0)}$ have the same null sets, since both have positive densities with respect to the free field in a large square \cite[Sections~2.5, 3.3, and~9.6]{GoelPlanar}). By uniform unpinned mixing on $I$ (\cite[Proposition~6.4 (with $N=\emptyset$ and $T$ a strip containing $K_0$, using Theorem~7.7)]{GoelPlanar} for (A), \cite[Corollary~2.11 and Theorem~9.1]{GoelPlanar} for (B), \cite[Lemma~7.1 and (7.2)]{GoelPhi4Three}, \cite[Lemma~2.1]{GoelHighTemp} for 3D Ising above $T_c$, \cite[Theorem~3.1]{GoelStable} and \cite[Lemma~11.1 with $N=\emptyset$]{Goel3DField} for 3D Ising at $T_c$, and \cite[Theorem~2.4 and Proposition~3.6 with $N=\emptyset$]{Goel3DField} for 3D Ising below $T_c$ --- note that when $N=\emptyset$, the bad-pin set $\mathcal B_d(K_0)$ is automatically empty for the multi-cube set $U=K_0$ and $W=\partial\Lambda$), choosing $\ell$ large ensures
+\begin{equation}\label{gap:sandwich}
+ e^{-\eta}\le\frac{d\Pp_R^{(u)}|_{K_0}}{d\widetilde\Pp_{\Lambda,R}^{(u)}|_{K_0}}\le e^{\eta}\qquad(u\in I,\ R\ge R_0(I)).
+\end{equation}
+Next we bound the exponential moments of $X_R(\one_\Lambda)$ under $\Pp_R^{(u_0)}$ uniformly in $R$ for all $|t|\le\frac12 u_0$. For family (C) (the cut models $\Pp_a^{u_0}$), uniform exponential moments $\E_a^{u_0}[e^{tX_a(\one_\Lambda)}]\le C(\Lambda,u_0)$ for $|t|\le\frac12 u_0$ are given directly by \cite[Proposition~7.3(ii)]{GoelPhi4Three}. For families (A), (B), and (D):
+\begin{itemize}[leftmargin=*]
+\item For $t\in[0,\frac12 u_0]$, set $\psi(s):=\log\E_R^{(u_0)}[e^{sX_R(\one_\Lambda)}]$. Then $\psi(0)=0$ and $\psi'(s)=\E_{R,\Lambda}^{(u_0,s)}[X_R(\one_\Lambda)]$, where the field is $u_0+s\one_\Lambda\le u_0+s$. By the FKG / Griffiths second inequality \cite{FKG,GriffithsII}, raising the field outside $\Lambda$ from $u_0$ to $u_0+s$ increases the mean, so $\psi'(s)\le\E_R^{(u_0+s)}[X_R(\one_\Lambda)]=|\Lambda|\,\mathsf m_R(u_0+s)\le C_\Lambda$ uniformly in $R$ (translation invariance removes all boundary effects!). Integrating gives $\E_R^{(u_0)}[e^{tX_R(\one_\Lambda)}]\le e^{C_\Lambda t}$.
+\item For $t=-s\in[-\frac12 u_0,0]$, the field $u_0-s\one_\Lambda\ge\frac12 u_0>0$ is positive everywhere, so Griffiths' first inequality \cite{Griffiths} gives $\frac{d}{ds}\log\E_R^{(u_0)}[e^{-sX_R(\one_\Lambda)}]=-\E_{R,\Lambda}^{(u_0,-s)}[X_R(\one_\Lambda)]\le0$, whence $\E_R^{(u_0)}[e^{tX_R(\one_\Lambda)}]\le1$.
+\end{itemize}
+Combining both cases yields $\E_R^{(u_0)}[e^{tX_R(\one_\Lambda)}]\le C(\Lambda,u_0)$ for all $|t|\le\frac12 u_0$, uniformly in $R$ (for $\phi^4_2$ via Griffiths--Simon \cite{GriffithsSimon}). Consequently, for every $p\in[1,\infty)$, setting $\alpha:=\frac{u_0}{4p}$ gives $\E_R^{(u_0)}[|X_R(\one_\Lambda)|^{2p}]\le C_{p,\alpha}\E_R^{(u_0)}[e^{\alpha X_R(\one_\Lambda)}+e^{-\alpha X_R(\one_\Lambda)}]\le C'_{p,\Lambda}$ uniformly in $R$. Using $|e^w-1|\le|w|(e^w+1)$ and Cauchy--Schwarz, for $2p|u-u_0|\le\frac12 u_0$ we obtain
+\[
+ \big\|e^{(u-u_0)X_R(\one_\Lambda)}-1\big\|_{L^p(\Pp_R^{(u_0)})}\le C''_{p,\Lambda}\,|u-u_0|\xrightarrow{u\to u_0}0
+\]
+uniformly in $R$, hence also $|Z_{\Lambda,R}(u)-1|\le C''_{1,\Lambda}|u-u_0|\to0$ and $\big\|\frac{d\widetilde\Pp_{\Lambda,R}^{(u)}}{d\Pp_R^{(u_0)}}-1\big\|_{L^p(\Pp_R^{(u_0)})}\to0$ uniformly in $R$. By conditional expectation onto $K_0$ (a contraction in $L^p$) and \eqref{gap:sandwich}, $\limsup_{u\to u_0}\limsup_{R\to\infty}\|\rho_{K_0,R}(u)-1\|_{L^p(\Pp_R^{(u_0)})}\le e^\eta-1$. Letting $\eta\downarrow0$ proves \eqref{gap:lp}.
+
+\emph{Step 4: Trace convergence without denominator blowup.} Let $\varrho_{B,B',R}^{(u)}(\sigma_B,\sigma_{B'}):=\frac{d\Pp_{B,B',R}^{(u)}}{d(\Pp_{B,R}^{(u)}\otimes\Pp_{B',R}^{(u)})}$ be the joint density of $\{0\}\times B$ and $\{s_0\}\times B'$ with respect to the product of its marginals. By Step 1, $0\le\varrho_{B,B',R}^{(u)}\le M_0$ everywhere, uniformly in $R$ and $u\in I$. Writing $\rho_{B,B',R}:=\rho_{B,B',R}(u)$ and similarly $\rho_{B,R},\rho_{B',R}$ for the marginal Radon--Nikodym densities with respect to $\Pp_R^{(u_0)}$, we have the exact identities
+\[
+ \big\|E_{B'}^{(u)}K_R^{(u)}\big\|_{\mathrm{HS}}^2=\int\varrho_{B,B',R}^{(u)}\,d\Pp_{B,B',R}^{(u)}=\int\varrho_{B,B',R}^{(u)}\,\rho_{B,B',R}\,d\Pp_{B,B',R}^{(u_0)}
+\]
+and $\varrho_{B,B',R}^{(u)}=\varrho_{B,B',R}^{(u_0)}\frac{\rho_{B,B',R}}{\rho_{B,R}\rho_{B',R}}$. Split the integral over the event $\mathcal G_\zeta:=\{\rho_{B,R},\rho_{B',R},\rho_{B,B',R}\in[1-\zeta,1+\zeta]\}$ and its complement $\mathcal G_\zeta^c$ (for any $\zeta\in(0,\frac12)$). On $\mathcal G_\zeta$, $\varrho_{B,B',R}^{(u)}\rho_{B,B',R}$ differs from $\varrho_{B,B',R}^{(u_0)}$ by at most $C\zeta M_0$. On $\mathcal G_\zeta^c$, the integrand is nonnegative and bounded by $M_0\rho_{B,B',R}$, so Cauchy--Schwarz gives
+\[
+ \int_{\mathcal G_\zeta^c}\varrho_{B,B',R}^{(u)}\,\rho_{B,B',R}\,d\Pp_R^{(u_0)}\le M_0\,\|\rho_{B,B',R}\|_{L^2(\Pp_R^{(u_0)})}\,\Pp_R^{(u_0)}(\mathcal G_\zeta^c)^{1/2}.
+\]
+By \eqref{gap:lp} (with $p=2$) and Chebyshev's inequality, $\limsup_{R\to\infty}\Pp_R^{(u_0)}(\mathcal G_\zeta^c)\to0$ as $u\to u_0$ for every fixed $\zeta>0$, while $\|\rho_{B,B',R}\|_{L^2}\to1$. Letting $u\to u_0$ and then $\zeta\downarrow0$ gives
+\[
+ \lim_{u\to u_0}\,\limsup_{R\to\infty}\Big|\big\|E_{B'}^{(u)}K_R^{(u)}\big\|_{\mathrm{HS}}^2-\big\|E_{B'}^{(u_0)}K_R^{(u_0)}\big\|_{\mathrm{HS}}^2\Big|=0.
+\]
+Combining this with \eqref{gap:tail} (since $\|K_R^{(u)}\|_{\mathrm{HS}}^2=\|E_{B'}^{(u)}K_R^{(u)}\|_{\mathrm{HS}}^2+\|(1-E_{B'}^{(u)})K_R^{(u)}\|_{\mathrm{HS}}^2$ and $\delta^2\le\varepsilon^2/16$) yields
+\begin{equation}\label{gap:tr}
+ \limsup_{u\to u_0}\,\limsup_{R\to\infty}\Big|\big\|K_R^{(u)}\big\|_{\mathrm{HS}}^2-\big\|K_R^{(u_0)}\big\|_{\mathrm{HS}}^2\Big|\le\frac{\varepsilon^2}{4}.
+\end{equation}
+
+\emph{Step 5: Denominator-free conditional-expectation continuity and conclusion.} We may take $\tilde g_1,\dots,\tilde g_N$ real-valued (since $K_R^{(u_0)}$ preserves real functions). Fix $a\in\{1,\dots,N\}$, and let $Y:=\tau_{s_0}\tilde g_a$ be the time-$s_0$ shift of $\tilde g_a$ (bounded by $|Y|\le M_a$, supported at times $>s_0$ inside $K_0$). Put $X_u:=\E_R^{(u)}[Y\mid\mathcal F_B]$ and $X_0:=\E_R^{(u_0)}[Y\mid\mathcal F_B]$, where $\mathcal F_B$ is the $\sigma$-algebra on $\{0\}\times B$. Because $\tilde g_a$ is supported at positive times, the Markov property at time $s_0$ and the tower property give $(K_R^{(u)*}(E_0\tilde g_a))(\sigma_0)=\E_R^{(u)}[\E_R^{(u)}[\tau_{s_0}\tilde g_a\mid\sigma_{s_0}]\mid\mathcal F_B]=X_u$ (where $E_0$ is conditional expectation onto the time-zero row), and hence $\|K_R^{(u)*}(E_0\tilde g_a)\|^2=\E_R^{(u)}[X_u^2]$. Let $\rho:=\rho_{K_0,R}(u)$ and $\rho_B:=\E_R^{(u_0)}[\rho\mid\mathcal F_B]$. By Bayes' formula for conditional expectations, $\rho_B X_u=\E_R^{(u_0)}[Y\rho\mid\mathcal F_B]$, and subtracting $\rho_B X_0=\E_R^{(u_0)}[X_0\rho\mid\mathcal F_B]$ gives the exact denominator-free identity
+\[
+ \rho_B(X_u-X_0)=\E_R^{(u_0)}\big[(Y-X_0)(\rho-1)\,\big|\,\mathcal F_B\big].
+\]
+Taking $L^1(\Pp_R^{(u_0)})$ norms gives $\E_R^{(u_0)}[\rho_B|X_u-X_0|]\le 2M_a\|\rho-1\|_{L^1(\Pp_R^{(u_0)})}$. Since $|X_u|,|X_0|\le M_a$,
+\[
+ \big|\E_R^{(u)}[X_u^2]-\E_R^{(u_0)}[X_0^2]\big|\le\E_R^{(u_0)}\big[\rho_B|X_u^2-X_0^2|\big]+\E_R^{(u_0)}\big[|\rho_B-1|\,X_0^2\big]\le 5M_a^2\,\|\rho-1\|_{L^1(\Pp_R^{(u_0)})},
+\]
+which tends to $0$ as $u\to u_0$, uniformly in $R$, by \eqref{gap:lp}. Likewise, by time-reflection symmetry and the Markov property at time zero, the Gram matrix $G_{ab,R}^{(u)}:=\langle E_0\tilde g_a,E_0\tilde g_b\rangle_{L^2(\Pp_R^{(u)})}=\E_R^{(u)}[(\Theta\tilde g_a)\,\tilde g_b]$ satisfies $\lim_{u\to u_0}\limsup_{R\to\infty}|G_{ab,R}^{(u)}-\delta_{ab}|=0$ (since $(\Theta\tilde g_a)\tilde g_b$ is bounded and measurable on $K_0$, and $\tilde g_1,\dots,\tilde g_N$ are orthonormal in $\cH^{(u_0)}$). Expanding
+\[
+ \big\|(1-\Pi_{N,R}^{(u)})K_R^{(u)}\big\|_{\mathrm{HS}}^2=\|K_R^{(u)}\|_{\mathrm{HS}}^2-2\sum_{a=1}^N\|K_R^{(u)*}(E_0\tilde g_a)\|^2+\sum_{a,b=1}^N G_{ab,R}^{(u)}\,\langle K_R^{(u)*}(E_0\tilde g_b),K_R^{(u)*}(E_0\tilde g_a)\rangle
+\]
+(with the cross terms converging identically by polarization of the same Bayes estimate) and combining \eqref{gap:u0hs} with \eqref{gap:tr} yields \eqref{gap:hsbd}. Passing to the ultraproduct limit along $R\to\infty$ gives $\limsup_{u\to u_0}\|(1-\Pi_N^{(u)})K^{(u)}\|_{\mathrm{HS}}^2\le\varepsilon^2$ (since for every finite orthonormal family $\{f_m\}_{m=1}^M\subset\mathcal K^{(u)}$, Gram--Schmidt on representative sequences yields $\sum_{m=1}^M\|(1-\Pi_N^{(u)})K^{(u)}f_m\|^2\le\limsup_{R\to\infty}\|(1-\Pi_{N,R}^{(u)})K_R^{(u)}\|_{\mathrm{HS}}^2$).
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{gap:main}}
+\begin{proof}[Proof of Proposition~\ref{gap:main}]
+By \cite[Theorem~1.1]{GoelUniquePhi4} (families (B), (C)) and \cite[Theorem~1.1]{GoelUniqueIsing} (families (A), (D)), at $u_0>0$ the lightest mass $m(u_0)$ is a \emph{simple} isolated eigenvalue of $M^{(u_0)}$ on $\mathfrak h^{(u_0)}$ (in $\mathfrak d=2$, the unique lightest particle has spin zero, so the fiber eigenspace at rest has dimension $1$). Let $m^\sharp(u_0)>m(u_0)$ denote the next point of $\sigma(M^{(u_0)}|_{\cH^{(u_0)}\ominus\C\Omega^{(u_0)}})$.
+
+Suppose for contradiction that Proposition~\ref{gap:main} fails at $u_0$. Because $M^{(u)}$ has purely discrete spectrum below $2m(u)$ (by completeness \cite{GoelPlanar,Goel3DField,GoelPhi4Three}) and $m(u)\to m(u_0)$ as $u\to u_0$ (Proposition~\ref{cmp:cont}), there exists a sequence $u_j\to u_0$ in $I$ such that the mass operator $M^{(u_j)}$ on the momentum fiber $\mathfrak h^{(u_j)}$ has at least two orthonormal eigenvectors $\phi_{j,1},\phi_{j,2}$ with eigenvalues $m(u_j)\le s_{j,1}\le s_{j,2}\to m(u_0)$. Put $W_j:=\operatorname{span}\{\phi_{j,1},\phi_{j,2}\}\subset\mathfrak h^{(u_j)}$ ($\dim W_j=2$).
+
+Choose $y\in(m(u_0),2m(u_-))$, $\eta>0$, and $\delta_0>0$ so that
+\[
+ m(u_0)+\eta<\min\big(m^\sharp(u_0),y\big),\qquad \sqrt{\big(m(u_0)+\tfrac{\eta}{4}\big)^2+\delta_0^2}<m(u_0)+\frac{\eta}{2}.
+\]
+Pick a Gevrey cutoff $\chi\in\mathcal G_A$ equal to $1$ on $[m(u_0)-\frac{\eta}{2},m(u_0)+\frac{\eta}{2}]$ and supported in $(0,m(u_0)+\eta)$. Then:
+\begin{itemize}[leftmargin=*]
+\item For all large $j$ and all $|P|\le\delta_0$, every vector in $W_j$ has energy $\sqrt{M^{(u_j)2}+|P|^2}\in[m(u_0)-\frac{\eta}{2},m(u_0)+\frac{\eta}{2}]$, so $\chi(H^{(u_j)})=1$ on $W_j$ at momentum $P$.
+\item At $u_0$, for every $|P|\le\delta_0$, every vector in $\operatorname{Ran}\chi(H^{(u_0)})$ at momentum $P$ satisfies $M^{(u_0)}\le H^{(u_0)}<m(u_0)+\eta<m^\sharp(u_0)$ and $M^{(u_0)}>0$, hence lies in the \emph{one-dimensional} mass-$m(u_0)$ eigenspace of $\mathfrak h^{(u_0)}$.
+\end{itemize}
+
+\emph{Step 1: Uniform lower bound and choice of $\varepsilon,N$.}
+Apply Lemma~\ref{gap:loc} with $y$ and $s_+:=m(u_0)+\frac{\eta}{4}$ to fix $\rho\ge1$ and $c>0$ such that for all large $j$, all $|P|\le\delta_0$, and every unit vector $\psi\in W_j$,
+\begin{equation}\label{gap:pf1}
+ \langle\psi,\,\mathcal T_\rho^{(u_j)}(P)\,\psi\rangle\ge c.
+\end{equation}
+Let $C_*:=\sup_{E\ge0}|\chi(E)\varphi_*(E)e^{s_0E}|<\infty$ (with $s_0=2\lceil\max(1,d_0)\rceil$ as in Lemma~\ref{gap:hs}). Choose $\varepsilon>0$ (depending only on $\delta_0,c,C_*,\mathfrak d$) so that
+\begin{equation}\label{gap:eps}
+ \frac{16(2\pi)^{\mathfrak d}C_*^2\varepsilon^2}{c}<\frac12\,|B_{\delta_0}|,
+\end{equation}
+where $B_{\delta_0}=\{P\in\R^{\mathfrak d}:|P|\le\delta_0\}$. Apply Lemma~\ref{gap:hs} with this $\varepsilon$ to fix $N\ge1$ and bounded smooth local functionals $\tilde g_1,\dots,\tilde g_N$ once and for all, so that for all sufficiently large $j$,
+\[
+ \|T_j\|_{\mathrm{HS}}^2\le 2\varepsilon^2,\qquad T_j:=\Pi_\perp^{(u_j)}(1-\Pi_N^{(u_j)})K^{(u_j)}:\mathcal K^{(u_j)}\longrightarrow\cH^{(u_j)}\ominus\C\Omega^{(u_j)},
+\]
+where $\Pi_\perp^{(u_j)}$ is the orthogonal projection of $\cH^{(u_j)}$ onto $\cH^{(u_j)}\ominus\C\Omega^{(u_j)}$.
+
+\emph{Step 2: Singular-value decomposition of $T_j$ and Markov's inequality on $B_{\delta_0}$.}
+Write the singular value decomposition $T_j=\sum_{k\ge1}s_k|e_k\rangle\langle f_k|$ with orthonormal $\{e_k\}\subset\cH^{(u_j)}\ominus\C\Omega^{(u_j)}$, orthonormal $\{f_k\}\subset\mathcal K^{(u_j)}$, and $\sum_k s_k^2=\|T_j\|_{\mathrm{HS}}^2\le2\varepsilon^2$. Define the translation-averaged nonnegative operator
+\[
+ Q_j:=\int_{\R^{\mathfrak d}}U(x)\,T_jT_j^*\,U(x)^*\,dx=\sum_{k\ge1}s_k^2\int_{\R^{\mathfrak d}}U(x)\,|e_k\rangle\langle e_k|\,U(x)^*\,dx
+\]
+on $\cH^{(u_j)}\ominus\C\Omega^{(u_j)}$. Passing to momentum fibers $e_k\leftrightarrow(e_k(P))_{P\in\R^{\mathfrak d}}$, for any $\psi\in\cH^{(u_j)}\ominus\C\Omega^{(u_j)}$ we have
+\[
+ \Big\langle\psi,\,\int_{\R^{\mathfrak d}}U(x)\,|e_k\rangle\langle e_k|\,U(x)^*\psi\,dx\Big\rangle=(2\pi)^{\mathfrak d}\int_{\R^{\mathfrak d}}\big|\langle\psi(P),e_k(P)\rangle\big|^2\,dP,
+\]
+so the fiber of $\int_{\R^{\mathfrak d}}U(x)|e_k\rangle\langle e_k|U(x)^*\,dx$ at momentum $P$ is $(2\pi)^{\mathfrak d}|e_k(P)\rangle\langle e_k(P)|$. Hence $Q_j$ has nonnegative trace-class momentum fibers $Q_j(P)=(2\pi)^{\mathfrak d}\sum_k s_k^2|e_k(P)\rangle\langle e_k(P)|$ satisfying, by Tonelli's theorem,
+\[
+ \int_{\R^{\mathfrak d}}\operatorname{Tr}\!\big(Q_j(P)\big)\,dP=(2\pi)^{\mathfrak d}\sum_{k\ge1}s_k^2\int_{\R^{\mathfrak d}}\|e_k(P)\|^2\,dP=(2\pi)^{\mathfrak d}\|T_j\|_{\mathrm{HS}}^2\le 2(2\pi)^{\mathfrak d}\varepsilon^2.
+\]
+By Markov's inequality and \eqref{gap:eps}, the measurable set
+\[
+ G_j:=\Big\{P\in B_{\delta_0}:\ 2C_*^2\operatorname{Tr}\!\big(Q_j(P)\big)\le\frac{c}{2}\Big\}
+\]
+has Lebesgue measure $|G_j|\ge\frac12|B_{\delta_0}|$ for all large $j$.
+
+\emph{Step 3: Uniform lower bound on the second eigenvalue of the $N\times N$ Gram matrix.}
+Define the compactly supported Gevrey function $\tilde\chi(E):=\chi(E)\varphi_*(E)e^{s_0E}$ (note $\tilde\chi(0)=0$ and $|\tilde\chi|\le C_*$) and the $N$ fixed vectors
+\[
+ v_a^{(u)}:=\tilde\chi(H^{(u)})\,\tilde g_a\Omega^{(u)}\in\cH^{(u)}\ominus\C\Omega^{(u)}\qquad(a=1,\dots,N),
+\]
+together with their $N\times N$ momentum-fiber Gram matrix $G^{(u)}(P):=\big(\langle v_a^{(u)}(P),v_b^{(u)}(P)\rangle_{\mathfrak h^{(u)}}\big)_{a,b=1}^N$.
+
+On $\mathcal K^{(u_j)}$, write $\chi(H^{(u_j)})\varphi_*(H^{(u_j)})E_B^{(u_j)}=\tilde\chi(H^{(u_j)})K^{(u_j)}=A_N+B_N$ mapping into $\cH^{(u_j)}\ominus\C\Omega^{(u_j)}$ (using $\tilde\chi(0)=0$), where
+\[
+ A_N:=\sum_{a=1}^N|v_a^{(u_j)}\rangle\langle K^{(u_j)*}\tilde g_a\Omega^{(u_j)}|,\qquad B_N:=\tilde\chi(H^{(u_j)})\,T_j.
+\]
+Since $(A_N+B_N)(A_N+B_N)^*\le 2A_NA_N^*+2B_NB_N^*$, and since $\|K^{(u_j)*}\|_{\mathrm{op}}\le1$ while the Gram matrix of $\{\tilde g_a\Omega^{(u_j)}\}_{a=1}^N$ converges to $I_N$ as $j\to\infty$ (so its operator norm is at most $2$ for large $j$), for every $\phi\in\cH^{(u_j)}\ominus\C\Omega^{(u_j)}$ we have
+\[
+ \langle\phi,\,A_NA_N^*\phi\rangle=\Big\|K^{(u_j)*}\sum_{a=1}^N\langle v_a^{(u_j)},\phi\rangle\,\tilde g_a\Omega^{(u_j)}\Big\|^2\le 2\sum_{a=1}^N\big|\langle v_a^{(u_j)},\phi\rangle\big|^2,
+\]
+so $A_NA_N^*\le 2\sum_{a=1}^N|v_a^{(u_j)}\rangle\langle v_a^{(u_j)}|$ directly as operators on $\cH^{(u_j)}\ominus\C\Omega^{(u_j)}$. Meanwhile, $B_NB_N^*=\tilde\chi(H^{(u_j)})T_jT_j^*\tilde\chi(H^{(u_j)})$, and because $U(x)$ commutes with $H^{(u_j)}$, integrating $U(x)(\cdot)U(x)^*$ over $x\in\R^{\mathfrak d}$ and passing to momentum fibers gives, for almost every $P\in B_{\delta_0}$,
+\begin{align*}
+ \chi(H^{(u_j)}(P))\,\mathcal T_\rho^{(u_j)}(P)\,\chi(H^{(u_j)}(P))
+ &\le 4(2\pi)^{\mathfrak d}\sum_{a=1}^N|v_a^{(u_j)}(P)\rangle\langle v_a^{(u_j)}(P)|\\
+ &\qquad+2\,\tilde\chi(H^{(u_j)}(P))\,Q_j(P)\,\tilde\chi(H^{(u_j)}(P)).
+\end{align*}
+Evaluate this inequality on any unit vector $\psi\in W_j$ at any $P\in G_j$. Since $\chi(H^{(u_j)}(P))\psi=\psi$, $|\tilde\chi|\le C_*$, and $\|Q_j(P)\|_{\mathrm{op}}\le\Tr(Q_j(P))$, we have $\langle\psi,\tilde\chi(H^{(u_j)}(P))Q_j(P)\tilde\chi(H^{(u_j)}(P))\psi\rangle\le C_*^2\Tr(Q_j(P))$, so \eqref{gap:pf1} and the definition of $G_j$ give
+\[
+ 4(2\pi)^{\mathfrak d}\sum_{a=1}^N\big|\langle\psi,v_a^{(u_j)}(P)\rangle\big|^2\ge c-\frac{c}{2}=\frac{c}{2}.
+\]
+Thus the nonnegative operator $\sum_{a=1}^N|v_a^{(u_j)}(P)\rangle\langle v_a^{(u_j)}(P)|$ is bounded below by $c_1:=\frac{c}{8(2\pi)^{\mathfrak d}}>0$ on the $2$-dimensional subspace $W_j$. Because the nonzero eigenvalues of $\sum_{a=1}^N|v_a^{(u_j)}(P)\rangle\langle v_a^{(u_j)}(P)|$ coincide with those of the $N\times N$ Gram matrix $G^{(u_j)}(P)$, the second largest eigenvalue $\lambda_2(G^{(u_j)}(P))$ satisfies $\lambda_2(G^{(u_j)}(P))\ge c_1$ for a.e.\ $P\in G_j$, and hence
+\begin{equation}\label{gap:lam2}
+ \int_{B_{\delta_0}}\lambda_2\big(G^{(u_j)}(P)\big)\,dP\ge\frac12\,c_1\,|B_{\delta_0}|>0\qquad(\text{all large }j).
+\end{equation}
+
+\emph{Step 4: Equicontinuity, convergence to $G^{(u_0)}$, and contradiction.}
+With $N$ and $\tilde g_1,\dots,\tilde g_N$ fixed and $\tilde\chi\in\mathcal G_A$ a fixed compactly supported Gevrey function of $H$, \cite[Lemmas~6.1 and~6.2]{GoelHighTemp} (and \cite[Section~9]{Goel3DField} for 3D Ising below $T_c$, and \cite[Section~3.2]{GoelPlanar} for $\mathfrak d=1$) show that the $N\times N$ matrix-valued functions $P\mapsto G^{(u_j)}(P)$ are uniformly bounded on $\R^{\mathfrak d}$ and uniformly H\"older-$1/2$ equicontinuous on every compact subset of $\R^{\mathfrak d}$ (with constants depending only on the uniform mixing/cluster constants on $I$, on $\tilde\chi$, and on $\tilde g_1,\dots,\tilde g_N$).
+
+By the Arzel\`a--Ascoli theorem and a diagonal extraction, every subsequence of $(G^{(u_j)})$ has a further subsequence $(G^{(u_{j_r})})$ converging uniformly on compact subsets of $\R^{\mathfrak d}$ to a bounded continuous matrix-valued function $G^\infty:\R^{\mathfrak d}\to\C^{N\times N}$. To identify $G^\infty=G^{(u_0)}$, let $\hat\psi\in C_c^\infty(\R^{\mathfrak d})$ be any smooth compactly supported spatial test function, and let $\psi(P):=\int_{\R^{\mathfrak d}}e^{iP\cdot x}\hat\psi(x)\,dx\in\mathcal S(\R^{\mathfrak d})\subset L^1(\R^{\mathfrak d})$ be its Fourier transform. For each $a,b\in\{1,\dots,N\}$, since $U(x)=e^{ix\cdot P^{(u_j)}}$,
+\[
+ \int_{\R^{\mathfrak d}}\psi(P)\,G_{ab}^{(u_j)}(P)\,dP=\int_{\R^{\mathfrak d}}\hat\psi(x)\,\big\langle\tilde g_a\Omega^{(u_j)},\,U(x)\,|\tilde\chi(H^{(u_j)})|^2\,\tilde g_b\Omega^{(u_j)}\big\rangle\,dx.
+\]
+Since $\tilde\chi(0)=0$ and $\tilde\chi$ is continuous with compact support in $(0,\infty)$, the function $s\mapsto|\tilde\chi(-\log s)|^2$ is continuous on $[0,1]$ and vanishes at $s=0$ and $s=1$. By the Stone--Weierstrass theorem, for any $\zeta>0$ there is a finite polynomial $p(s)=\sum_{k=1}^M c_k s^k$ (with zero constant term) such that $\sup_{E\ge0}\big||\tilde\chi(E)|^2-p(e^{-E})\big|\le\zeta$. For each fixed $k\ge1$ and $x\in\operatorname{supp}\hat\psi$, the Euclidean correlation $\langle\tilde g_a\Omega^{(u_j)},U(x)e^{-kH^{(u_j)}}\tilde g_b\Omega^{(u_j)}\rangle=\E^{(u_j)}[(\Theta\tilde g_a)(\tau_{(k,x)}\tilde g_b)]$ is the $R\to\infty$ limit of $\E_R^{(u_j)}[(\Theta\tilde g_a)(\tau_{(k,x)}\tilde g_b)]$, which is supported in a single fixed bounded box $K_1\subset\R^{1+\mathfrak d}$ uniformly for $x\in\operatorname{supp}\hat\psi$, and hence converges uniformly in $x\in\operatorname{supp}\hat\psi$ to its $u_0$ value as $j\to\infty$ by \eqref{gap:lp} (with $p=1$). Letting $\zeta\downarrow0$ shows that
+\[
+ \int_{\R^{\mathfrak d}}\psi(P)\,G^\infty_{ab}(P)\,dP=\lim_{r\to\infty}\int_{\R^{\mathfrak d}}\psi(P)\,G_{ab}^{(u_{j_r})}(P)\,dP=\int_{\R^{\mathfrak d}}\psi(P)\,G_{ab}^{(u_0)}(P)\,dP
+\]
+by dominated convergence. Since the Fourier transforms of $C_c^\infty(\R^{\mathfrak d})$ are dense in $L^1(\R^{\mathfrak d})$ and both $G^\infty_{ab}$ and $G_{ab}^{(u_0)}$ are bounded and continuous on $\R^{\mathfrak d}$, we conclude $G^\infty(P)=G^{(u_0)}(P)$ for all $P\in\R^{\mathfrak d}$. Hence the entire sequence $G^{(u_j)}$ converges uniformly on $B_{\delta_0}$ to $G^{(u_0)}$. Passing to the limit $j\to\infty$ in \eqref{gap:lam2} yields
+\[
+ \int_{B_{\delta_0}}\lambda_2\big(G^{(u_0)}(P)\big)\,dP\ge\frac12\,c_1\,|B_{\delta_0}|>0.
+\]
+However, at $u_0$, every vector $v_a^{(u_0)}(P)$ ($|P|\le\delta_0$) lies in $\operatorname{Ran}\chi(H^{(u_0)}(P))$, which has dimension $1$ in $\mathfrak h^{(u_0)}$ by uniqueness of the lightest particle at $u_0$. Hence $\operatorname{rank}G^{(u_0)}(P)\le1$ and $\lambda_2(G^{(u_0)}(P))=0$ for every $P\in B_{\delta_0}$, a contradiction.
+\end{proof}
+
+\section{Real analyticity and strict monotonicity of \texorpdfstring{$m(u)$}{m(u)}}\label{sec:analytic}
+
+We now combine the complex-parameter analyticity of Section~\ref{sec:complex} with the uniform local spectral gap of Section~\ref{sec:gap} to complete the proof of Theorem~\ref{thm:main}.
+
+\subsection{Uniform real-parameter continuation of \texorpdfstring{$1/g_u(z)$}{1/g\_u(z)}}
+Fix $u_0>0$. By Proposition~\ref{gap:main} there exist a compact interval $I'=[u_0-\delta_1,u_0+\delta_1]\subset(0,\infty)$ and a constant $\kappa>0$ such that for every $u\in I'$,
+\begin{equation}\label{ana:gap}
+ \sigma\big(M^{(u)}\big|_{\cH^{(u)}\ominus\C\Omega^{(u)}}\big)\cap\big(m(u),\,m(u)+3\kappa\big)=\emptyset.
+\end{equation}
+By Proposition~\ref{cmp:cont}, shrinking $\delta_1>0$ if necessary, we may also assume that $|m(u)-m(u_0)|\le\min\big(\frac{\kappa}{2},\frac{m(u_0)}{2}\big)$ for all $u\in I'$ (so $m(u)\ge\frac12 m(u_0)$ on $I'$). For $u\in I'$ and complex $z\in\C$ with $|\operatorname{Re}z|<m(u)$, consider the bilateral Fourier--Laplace (Stieltjes) transform of the sequence $k_u(n)$ from \eqref{cmp:spec}:
+\begin{equation}\label{ana:gu}
+ g_u(z):=\sum_{n\in\Z}k_u(n)\,e^{nz}=\int_{m(u)}^\infty\frac{\sinh E}{\cosh E-\cosh z}\,\sigma_u(dE)=:\mathcal G_u(\cosh z),
+\end{equation}
+where we used $\sum_{n\in\Z}e^{-|n|E+nz}=\frac{1-e^{-2E}}{1-2e^{-E}\cosh z+e^{-2E}}=\frac{\sinh E}{\cosh E-\cosh z}$ for $|\operatorname{Re}z|<E$.
+
+\begin{lemma}[Uniform continuation of $1/g_u(z)$ on real $I'$]\label{ana:recip}
+Shrinking $I'=[u_0-\delta_1,u_0+\delta_1]\subset(0,\infty)$ around $u_0$ if necessary, there exist a connected open set $D\subset\C$ containing the real interval $[0,m(u_0)]$ and a constant $M_1<\infty$ such that for every real $u\in I'$, the function $z\mapsto 1/g_u(z)$ extends analytically to a function $F_u:D\to\C$ satisfying $|F_u(z)|\le M_1$ on $D$, with
+\begin{equation}\label{ana:zero}
+ F_u(m(u))=0,\qquad \partial_z F_u(m(u))=-\frac{1}{Z_f(u)}\ne0,
+\end{equation}
+where $Z_f(u):=\sigma_u(\{m(u)\})>0$ is the weight of the lightest-particle atom in $\sigma_u$.
+\end{lemma}
+\begin{proof}
+We first verify that $Z_f(u)$ is bounded away from $0$ on $I'$. Let $\tilde\sigma_u$ be the pushforward of $\sigma_u$ under the map $E\mapsto s=e^{-E}\in[0,1]$. For every integer $n\ge0$, $\int_0^1 s^n\,\tilde\sigma_u(ds)=k_u(n)\to k_{u_0}(n)$ as $u\to u_0$ by Proposition~\ref{cmp:kn}, and $\tilde\sigma_u([0,1])=k_u(0)$ is uniformly bounded near $u_0$. By the Weierstrass approximation theorem, $\tilde\sigma_u\to\tilde\sigma_{u_0}$ weakly on $[0,1]$ as $u\to u_0$. By \eqref{ana:gap} and $|m(u)-m(u_0)|\le\frac{\kappa}{2}$, every measure $\tilde\sigma_u$ ($u\in I'$) has no mass in the open interval $(e^{-(m(u_0)+2\kappa)},e^{-(m(u_0)+\kappa)})$ and puts all its mass above $e^{-(m(u_0)+\kappa)}$ in the single atom at $e^{-m(u)}$. Testing weak convergence against a continuous cutoff equal to $1$ on $[e^{-(m(u_0)+\kappa)},1]$ and $0$ on $[0,e^{-(m(u_0)+2\kappa)}]$ gives
+\[
+ Z_f(u)=\sigma_u(\{m(u)\})\xrightarrow{u\to u_0}\sigma_{u_0}(\{m(u_0)\})=Z_f(u_0).
+\]
+As noted in the proof of Proposition~\ref{cmp:cont}, \cite[Theorem~1.1]{GoelUniquePhi4} and \cite[Theorem~1.1]{GoelUniqueIsing} ensure that the mass-$m(u_0)$ K\"all\'en--Lehmann weight is strictly positive, so $Z_f(u_0)>0$ for our nontrivial $f\ge0$. Shrinking $\delta_1>0$ if necessary, there is $Z_0>0$ such that $Z_f(u)\ge Z_0$ for all $u\in I'$, and also $C_0:=\sup_{u\in I'}k_u(0)<\infty$.
+
+Now work in the variable $w=\cosh z$. By \eqref{ana:gap}, for every $u\in I'$ we decompose
+\[
+ \mathcal G_u(w)=\frac{Z_f(u)\,\sinh m(u)}{\cosh m(u)-w}+R_u(w),\qquad R_u(w):=\int_{m(u)+3\kappa}^\infty\frac{\sinh E}{\cosh E-w}\,\sigma_u(dE).
+\]
+Set $w_0:=\cosh m(u_0)>1$ and $\eta_0:=\cosh(m(u_0)+2\kappa)-\cosh m(u_0)>0$. For every $u\in I'$ and every $E\ge m(u)+3\kappa\ge m(u_0)+\frac52\kappa$, we have $\cosh E-w_0\ge\eta_0$. Therefore, on the closed half-plane $\{\operatorname{Re}w\le w_0+\frac12\eta_0\}$, the remainder $R_u(w)$ is analytic in $w$ and satisfies
+\[
+ |R_u(w)|\le\int_{m(u)+3\kappa}^\infty\frac{\sinh E}{\cosh E-(w_0+\frac12\eta_0)}\,\sigma_u(dE)\le C_1
+\]
+for a constant $C_1<\infty$ independent of $u\in I'$ (using $\frac{\sinh E}{\cosh E-(w_0+\frac12\eta_0)}\le C'$ for $E\ge m(u_0)+\frac52\kappa$ and $\sigma_u([m(u),\infty))=k_u(0)\le C_0$).
+
+Fix a radius $r\in(0,\frac14\eta_0)$ small enough that $r<\frac{Z_0\sinh(m(u_0)/2)}{4(C_1+1)}$ and $w_0-r>1$, and shrink $\delta_1>0$ further if necessary so that $|\cosh m(u)-w_0|\le\frac{r}{4}$ for all $u\in I'$. Then on the disc $B_r(w_0)=\{w\in\C:|w-w_0|<r\}$:
+\[
+ \big|(\cosh m(u)-w)\,R_u(w)\big|\le\frac{5r}{4}\,C_1\le\frac12\,Z_0\sinh\frac{m(u_0)}{2}\le\frac12\,Z_f(u)\sinh m(u)
+\]
+for all $u\in I'$. Consequently, the denominator of
+\[
+ \frac{1}{\mathcal G_u(w)}=\frac{\cosh m(u)-w}{Z_f(u)\sinh m(u)+(\cosh m(u)-w)R_u(w)}
+\]
+never vanishes on $B_r(w_0)$ and has modulus at least $\frac12 Z_0\sinh(m(u_0)/2)$, so $1/\mathcal G_u(w)$ extends analytically to $B_r(w_0)$ with a uniform bound $|1/\mathcal G_u(w)|\le M_a$ for all $u\in I'$.
+
+Next consider the real segment $J:=[1,w_0-\frac{r}{2}]$. For every $u\in I'$ and every $w\in J$, we have $\cosh E-w\ge\cosh m(u)-(w_0-\frac{r}{2})\ge\frac{r}{4}$ for all $E\ge m(u)$, so on the thin complex neighborhood $N_\rho(J):=\{w\in\C:\operatorname{dist}(w,J)<\rho\}$ with $\rho:=\frac{r}{8}$:
+\begin{itemize}[leftmargin=*]
+\item $\mathcal G_u(w)$ is analytic on $N_\rho(J)$ with $|\mathcal G_u'(w)|\le C_2$ uniformly in $u\in I'$ (since $|\frac{\sinh E}{(\cosh E-w)^2}|\le C''$ for $E\ge m(u)$ and $\operatorname{dist}(w,J)<\frac{r}{8}$);
+\item for real $w\in J$, $\mathcal G_u(w)\ge\frac{Z_f(u)\sinh m(u)}{\cosh m(u)-1}\ge c_0>0$ uniformly in $u\in I'$.
+\end{itemize}
+Choosing $\rho'\in(0,\rho)$ with $C_2\rho'\le\frac12 c_0$, we obtain $|\mathcal G_u(w)|\ge\frac12 c_0$ on $N_{\rho'}(J)$ for all $u\in I'$, so $|1/\mathcal G_u(w)|\le\frac{2}{c_0}$ on $N_{\rho'}(J)$.
+
+Setting $W:=N_{\rho'}(J)\cup B_r(w_0)$, we obtain a single connected open domain $W\subset\C$ containing $[1,w_0]$ on which $1/\mathcal G_u(w)$ is analytic and uniformly bounded by $M_1:=\max(M_a,2/c_0)$ for every $u\in I'$. Let $D$ be the connected component of $\{z\in\C:\cosh z\in W\}$ containing the real segment $[0,m(u_0)]$, and set $F_u(z):=1/\mathcal G_u(\cosh z)$ for $z\in D$. Then $F_u$ is analytic on $D$ with $|F_u|\le M_1$, agrees with $1/g_u(z)$ for $|\operatorname{Re}z|<m(u)$, and near $z=m(u)$ satisfies
+\[
+ g_u(z)=\frac{Z_f(u)\sinh m(u)}{\cosh m(u)-\cosh z}+R_u(\cosh z)=\frac{-Z_f(u)}{z-m(u)}+O(1),
+\]
+giving $F_u(m(u))=0$ and $\partial_z F_u(m(u))=-1/Z_f(u)\ne0$.
+\end{proof}
+
+\subsection{Elementary cross lemma and proof of real analyticity}
+We include the short self-contained proof of the one-variable cross lemma we use (the $k=1, d=1$ case of \cite[Lemma~4.1]{GoelLatticeAnalytic}; see also Siciak \cite{Siciak69} and Zahariuta \cite{Zahariuta76}).
+
+\begin{lemma}[Elementary cross lemma in $\C\times\C$]\label{ana:cross}
+Let $U\subset\C$ be an open disc centered at $u_0\in\R$, let $I:=U\cap\R$, and let $D_0\subset D\subset\C$ be nonempty connected open sets. Suppose $F:(U\times D_0)\cup(I\times D)\to\C$ satisfies:
+\begin{enumerate}
+\item $F$ is jointly analytic on $U\times D_0$;
+\item for every $u\in I$, $z\mapsto F(u,z)$ is analytic on $D$;
+\item $|F(u,z)|\le M$ on $(U\times D_0)\cup(I\times D)$.
+\end{enumerate}
+Then for every compact set $K\subset D$ there exists an open disc $U_K\subset U$ centered at $u_0$ such that $F$ extends to a jointly analytic function on $U_K\times D_K$ \textup{(}for an open neighborhood $D_K$ of $K$ in $D$\textup{)} agreeing with $F$ on $(U_K\times(D_0\cap D_K))\cup((U_K\cap\R)\times D_K)$.
+\end{lemma}
+\begin{proof}
+We first prove a single-step propagation: suppose $F$ is jointly analytic and bounded by $M$ on $V\times B(z_1,\rho)$, where $V\subset U$ is a disc centered at $u_0$ and $B(z_1,3\rho)\Subset D$ (with $|F|\le M$ on $(V\cap\R)\times B(z_1,3\rho)$). Expand $F(u,z)=\sum_{k=0}^\infty a_k(u)(z-z_1)^k$. By Cauchy's formula on $|z-z_1|=\frac12\rho$ (for $u\in V$) and on $|z-z_1|=\frac52\rho$ (for $u\in V\cap\R$), each coefficient $a_k$ is analytic on $V$ and obeys
+\[
+ |a_k(u)|\le M\,(2/\rho)^k\quad(u\in V),\qquad |a_k(u)|\le M\,(2/(5\rho))^k\quad(u\in V\cap\R).
+\]
+Fix a compact subinterval $E\subset V\cap\R$ containing $u_0$ in its interior, and apply Lemma~\ref{cmp:two} \eqref{cmp:twobd} on $V$ with $E$: for a smaller disc $V'\Subset V$ around $u_0$ with harmonic-measure lower bound $\omega:=\omega_{\overline{V'}}\in(0,1)$,
+\[
+ |a_k(u)|\le M\,(2/\rho)^{(1-\omega)k}\,(2/(5\rho))^{\omega k}=M\,\big(2/(5^\omega\rho)\big)^k\qquad(u\in V').
+\]
+Since $5^\omega>1$, the power series $\sum_{k=0}^\infty a_k(u)(z-z_1)^k$ converges uniformly on $V'\times B(z_1,r')$ for any $r'<\frac12 5^\omega\rho$ --- strictly larger than $\frac12\rho$ (in fact, since the harmonic measure of $E$ in $V\setminus E$ extends continuously to $1$ on $\operatorname{int}(E)\ni u_0$, shrinking $V'$ around $u_0$ yields $\omega>\log4/\log5$, so we may take $r'=2\rho$). On $V'\times B(z_1,2\rho)$ the sum is jointly analytic, bounded by a constant $M'$, and coincides with $F$ on $(V'\cap\R)\times B(z_1,2\rho)$ by the identity theorem in $z$.
+
+To reach any compact set $K\subset D$, cover $K$ by finitely many open balls $B_1,\dots,B_N$ such that each $B_j$ is connected to a fixed ball $B_0\Subset D_0$ by a finite chain of discs $B(z_0,\rho_0),\dots,B(z_m,\rho_m)$ with $B(z_i,3\rho_i)\Subset D$ and $B(z_{i+1},\rho_{i+1})\subset B(z_i,2\rho_i)$. Iterating the single step along each chain yields discs $V_j\subset U$ around $u_0$ and jointly analytic extensions on $V_j\times B_j$. Setting $U_K:=\bigcap_{j=1}^N V_j$ and $D_K:=\bigcup_{j=1}^N B_j$, two extensions on overlapping $B_j\cap B_\ell$ agree on $(U_K\cap\R)\times(B_j\cap B_\ell)$ and hence identically on $U_K\times(B_j\cap B_\ell)$ by the identity theorem in $u$; likewise, the resulting extension agrees with $F$ on $U_K\times(D_0\cap D_K)$ by the identity theorem in $u$ since they agree on $(U_K\cap\R)\times(D_0\cap D_K)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (real analyticity)]
+Fix any $u_0>0$. Let $I'=[u_0-\delta_1,u_0+\delta_1]$, $D\supset[0,m(u_0)]$, and $M_1$ be given by Lemma~\ref{ana:recip}. Choose an open disc $U=D(u_0,r_U)\Subset\mathbb H_+$ with $U\cap\R\subset I'$. By Proposition~\ref{cmp:kn}, there exist $C_U,\nu_U>0$ such that $|k_u(n)|\le C_U e^{-\nu_U|n|}$ for all $u\in U$ and $n\in\Z$. Therefore the bilateral series $g_u(z)=\sum_{n\in\Z}k_u(n)e^{nz}$ converges uniformly on $U\times\{|z|<\frac12\nu_U\}$ to a jointly analytic function of $(u,z)$. Since $g_{u_0}(0)=\sum_{n\in\Z}k_{u_0}(n)\ge k_{u_0}(0)>0$, shrinking $r_U>0$ and choosing a small disc $D_0=\{|z|<r_0\}\subset D\cap\{|z|<\frac12\nu_U\}$ yields $|g_u(z)|\ge\frac12 k_{u_0}(0)>0$ on $U\times D_0$.
+
+Thus $F(u,z):=1/g_u(z)$ on $U\times D_0$ and $F(u,z):=F_u(z)$ on $(U\cap\R)\times D$ agree on $(U\cap\R)\times D_0$ and satisfy hypotheses (i)--(iii) of Lemma~\ref{ana:cross} with $M:=\max(M_1,2/k_{u_0}(0))$. Applying Lemma~\ref{ana:cross} to the compact set $K=[0,m(u_0)]\subset D$ produces a jointly analytic extension of $F(u,z)$ to a complex neighborhood $U_0\times D_1$ of $(u_0,m(u_0))$ such that $F(u,z)=F_u(z)$ for all real $u\in U_0\cap\R$ and $z\in D_1$.
+
+By \eqref{ana:zero}, we have $F(u,m(u))=0$ for all real $u$ near $u_0$ and $\partial_z F(u_0,m(u_0))=-1/Z_f(u_0)\ne0$. By the real-analytic implicit function theorem, there is a unique real-analytic function $\tilde m$ defined on a neighborhood of $u_0$ with $\tilde m(u_0)=m(u_0)$ and $F(u,\tilde m(u))=0$. Since $m(u)\to m(u_0)$ as $u\to u_0$ by Proposition~\ref{cmp:cont}, uniqueness forces $m(u)=\tilde m(u)$ near $u_0$. Hence $m$ is real analytic at $u_0$. Since $u_0>0$ was arbitrary, $m$ is real analytic on $(0,\infty)$.
+\end{proof}
+
+\subsection{Strict monotonicity on \texorpdfstring{$(0,\infty)$}{(0,infty)}}
+By Proposition~\ref{cmp:cont} and the real analyticity just proved, $m$ is real analytic and nondecreasing on $(0,\infty)$. Hence $m$ is strictly increasing on $(0,\infty)$ as soon as it is not constant on $(0,\infty)$: if $m(u_1)=m(u_2)$ for $0<u_1<u_2$, monotonicity forces $m$ to be constant on $[u_1,u_2]$, and the identity theorem then forces $m$ to be constant on all of $(0,\infty)$. We now verify that $m(u)\to\infty$ as $u\to\infty$ in the Ising scaling-limit families (A) and (D).
+
+\begin{proposition}[Unbounded growth and strict monotonicity]\label{ana:mono}
+In the Ising scaling-limit families {\rm(A)} and {\rm(D)} of Theorem~\ref{thm:main}, we have $\lim_{u\to\infty}m(u)=+\infty$. Consequently, $m$ is strictly increasing on $(0,\infty)$ \textup{(}and strictly decreasing on $(-\infty,0)$ by $\Z_2$ symmetry\textup{)}. In families {\rm(B)} and {\rm(C)}, $m$ is nondecreasing on $(0,\infty)$, and is strictly increasing if and only if $m$ is not constant on $(0,\infty)$.
+\end{proposition}
+\begin{proof}
+Since $m$ is real analytic and nondecreasing on $(0,\infty)$, non-constancy implies strict monotonicity: if $m(u_1)=m(u_2)$ for $0<u_1<u_2$, then $m$ is constant on $[u_1,u_2]$, hence constant on $(0,\infty)$ by the identity theorem. It therefore suffices to show $m(u)\to\infty$ as $u\to\infty$ in families (A) and (D).
+
+\emph{Family {\rm(A)} \textup{(}2D Ising, $\beta=\beta_c+c/R$, $h=uR^{-15/8}$, any fixed $c\in\R$\textup{)}.}
+Rescaling the lattice spacing from $R$ to $R':=u^{-8/15}R$ transforms $(c,u)$ to $(c',1)$ with $c':=cu^{-8/15}$ and multiplies continuum distances by $u^{8/15}$, yielding the exact scaling identity
+\[
+ m_{2\mathrm{D}}(c,u)=u^{8/15}\,m_{2\mathrm{D}}(cu^{-8/15},1)\qquad(u>0).
+\]
+For all $|c'|\le1$, Griffiths' second inequality gives $G_{\beta_c-1/R}\le G_{\beta_c+c'/R}\le G_{\beta_c+1/R}$, so the two-sided pair-function bound \cite[(7.2)]{GoelPlanar} holds with a single pair of constants uniformly in $c'\in[-1,1]$. Tracing \cite[Proposition~7.4, Lemma~7.5, Proposition~7.6, and Theorem~7.7]{GoelPlanar} at $u'=1$ therefore gives a single constant $\nu_1>0$ such that $m_{2\mathrm{D}}(c',1)\ge\nu_1$ for all $|c'|\le1$. Hence $m_{2\mathrm{D}}(c,u)\ge\nu_1 u^{8/15}\to\infty$ as $u\to\infty$.
+
+\emph{Family {\rm(D)} \textup{(}3D Ising, $h=u/S(R)$\textup{)}.}
+Let $S_{\beta_c}(r)^2:=\sum_{i,j\in\Z^3}e^{-(|i|^2+|j|^2)/r^2}G_{\beta_c}(i-j)$ for integer $r\ge1$, and let $A_r$ denote the mean of $G_{\beta_c}(0,\cdot)$ over the cube of radius $r$. Recall from \cite[(2.1)]{Goel3DField} (and \cite{Huang}) that $S_{\beta_c}(r)\asymp r^3 A_r^{1/2}$ with $c_*(r/R)^{3-p/2}\le S_{\beta_c}(r)/S_{\beta_c}(R)\le C_*(r/R)^{3-p_+/2}$ for $1\le r\le R$ (where $1<p\le p_+<\frac32$), and that in all three regimes of (D) we have $S(R)\asymp S_{\beta_c}(R)$ (above $T_c$, $S(R)^2=R^3\chi\asymp R^6A_R$ by \cite[Section~2]{GoelStable}). For any sufficiently large $u\ge1$ and large $R$, let $r=r(R,u):=\max\{r\in\{1,\dots,R\}:u\,S_{\beta_c}(r)\le S(R)\}$ and set $u':=h\,S_{\beta_c}(r)=\frac{u\,S_{\beta_c}(r)}{S(R)}$. Then $u'\le1$, while $u\,S_{\beta_c}(r+1)>S(R)$ together with the two-sided ratio bound gives $u'\ge\frac{S_{\beta_c}(r)}{S_{\beta_c}(r+1)}\ge c_0>0$ (with $c_0>0$ independent of $u$ and $R$), $R/r\ge c_1 u^{\frac{1}{3-p/2}}$ uniformly in large $R$, and (by the upper ratio bound) $r(R,u)\to\infty$ as $R\to\infty$ for each fixed $u$.
+\begin{itemize}[leftmargin=*]
+\item \emph{At $\beta=\beta_c$:} Rescaling the lattice unit from $R$ to $r$ shows directly that the continuum mass gap satisfies $m_{\beta_c}(u)\ge\liminf_{R\to\infty}(R/r)\,m_{\beta_c}(c_0)\ge c_1 m_{\beta_c}(c_0)\,u^{\frac{1}{3-p/2}}\to\infty$.
+\item \emph{Below $T_c$ \textup{(}$\beta\downarrow\beta_c$\textup{)}:} Because $r\le R=R(\beta)$, the local heated estimates of \cite[Theorem~2.5]{Ordered} hold on all cubes of radius at most $c_*r\le c_*R(\beta)$ with constants independent of $r$ and $u$. Consequently \cite[Proposition~2.1]{Goel3DField} holds at the unit of length $r$ with constants independent of $u$, and applying \cite[Theorem~2.4]{Goel3DField} at scale $r$ with field $u'\in[c_0,1]$ gives exponential decay of truncated pair correlations at rate at least $\nu_1/r$ in lattice steps (with $\nu_1>0$ independent of $R$ and $u$). Converting to units of $R$ gives $m(u)\ge\nu_1\liminf_{R\to\infty}(R/r)\ge c_1\nu_1 u^{\frac{1}{3-p/2}}\to\infty$.
+\item \emph{Above $T_c$ \textup{(}$\beta\uparrow\beta_c$\textup{)}:} For large $u$ we have $r\le c_2 R$, where $c_2>0$ is small enough that $c'A_{|x|}\le G_\beta(x)\le CA_{|x|}$ for all $1\le|x|\le16r$ by \cite[Section~2]{GoelStable} and \cite{Hot}. Items (i)--(iv) of \cite[Proposition~2.1]{Goel3DField} hold at length unit $r$ by \cite[Theorem~14.8 and Corollary~14.10]{Huang}, Griffiths' inequality, and \cite[Corollary~1.3]{DSS}. For item (v), let $P_\beta(t,w)$ be the function $P$ of \cite[Section~14.4.3]{Huang} at coupling $\beta$. It is nondecreasing in $\beta$, $t$, and $w$, so for any fixed $t\ge1$,
+\[
+ P_\beta(\infty,\infty)-P_\beta(t,\infty)\le\big[P_{\beta_c}(\infty,\infty)-P_{\beta_c}(t,t)\big]+\big[P_{\beta_c}(t,t)-P_\beta(t,t)\big].
+\]
+The first bracket is at most $Ct^{-b}$ by \cite[(14.16)]{Huang}. For any fixed $t$, the second bracket is at most $C_t\delta$ whenever $0\le G_{\beta_c}(x)-G_\beta(x)\le\delta A_{|x|}$ for all $1\le|x|\le16r$ (by comparison of even moments, as in the proof of \cite[Proposition~2.7]{Ordered}). By \cite[(2.3)]{GoelStable}, this holds with any prescribed $\delta>0$ once $u\ge u(\delta)$ is sufficiently large, because $r/R\to0$ as $u\to\infty$. Since the proof of \cite[Lemma~2.2]{Goel3DField} uses item (v) at a single fixed value of $t$ (chosen before $\lambda_0$), applying \cite[Theorem~2.4]{Goel3DField} at scale $r$ with $u'\in[c_0,1]$ yields exponential decay of truncated pair correlations at rate at least $\nu_1/r$ in lattice steps (with $\nu_1>0$ independent of $R$ and large $u$), hence $m(u)\ge c_1\nu_1 u^{\frac{1}{3-p/2}}\to\infty$.
+\end{itemize}
+This completes the proof of Proposition~\ref{ana:mono} and of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{CGN} F. Camia, C. Garban and C.~M. Newman, \emph{Planar Ising magnetization field II. Properties of the critical and near-critical scaling limits}, arXiv:1307.3926.
+\bibitem{CJN} F. Camia, J. Jiang and C.~M. Newman, \emph{Exponential decay for the near-critical scaling limit of the planar Ising model}, Comm. Pure Appl. Math. \textbf{73} (2020), 1371--1405.
+\bibitem{CJNGauss} F. Camia, J. Jiang and C.~M. Newman, \emph{The Gaussian process for particle masses in the near-critical Ising model}, arXiv:2111.05134 (2021).
+\bibitem{DSS} J. Ding, J. Song and R. Sun, \emph{A new correlation inequality for Ising models with external fields}, Probab. Theory Related Fields \textbf{186} (2023), 477--492, arXiv:2107.09243v3.
+\bibitem{FKG} C.~M. Fortuin, P.~W. Kasteleyn and J. Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm. Math. Phys. \textbf{22} (1971), 89--103.
+\bibitem{GlimmJaffeBook} J. Glimm and A. Jaffe, \emph{Quantum Physics: A Functional Integral Point of View}, 2nd ed., Springer, New York, 1987.
+\bibitem{GJS} J. Glimm, A. Jaffe and T. Spencer, \emph{The Wightman axioms and particle structure in the $P(\phi)_2$ quantum field model}, Ann. of Math. \textbf{100} (1974), 585--632.
+\bibitem{GoelStable} D. Goel, \emph{Stable Particles and Scattering States Proven in the 3D Ising Scaling Limit}, Zenodo, doi:10.5281/zenodo.25438636 (2026).
+\bibitem{Ordered} D. Goel, \emph{The Spontaneous Magnetization of the 3D Ising Model Vanishes with Exponent $\Delta/(3-E)$}, version 5, Zenodo, doi:10.5281/zenodo.25549398 (2026).
+\bibitem{Hot} D. Goel, \emph{3D Ising Field Theory Proven Unique with a Mass Gap Above the Curie Point}, version 2, Zenodo, doi:10.5281/zenodo.25582076 (2026).
+\bibitem{GoelHighTemp} D. Goel, \emph{Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory}, version 2, Zenodo, doi:10.5281/zenodo.25599031 (2026).
+\bibitem{GoelPlanar} D. Goel, \emph{Two-Dimensional Ising and $\phi^4$ Field Theories Consist Entirely of Particles in a Magnetic Field and in the Symmetric Phase}, version 2, Zenodo, doi:10.5281/zenodo.25604528 (2026).
+\bibitem{Goel3DField} D. Goel, \emph{A Magnetic Field Leaves Only Particles in the 3D Ising Scaling Limit}, version 2, Zenodo, doi:10.5281/zenodo.25604669 (2026).
+\bibitem{GoelPhi4Three} D. Goel, \emph{Above the Critical Mass, 3D $\varphi^4$ Quantum Fields Consist Only of Particles and Obey the Plane Markov Property}, version 1, Zenodo, doi:10.5281/zenodo.25626986 (2026).
+\bibitem{GoelUniquePhi4} D. Goel, \emph{2D and Above-Critical 3D $\phi^4$ Theories with Any Linear Term and Symmetric 3D Ising Have One Lightest Particle}, Zenodo, doi:10.5281/zenodo.25627787 (2026).
+\bibitem{GoelUniqueIsing} D. Goel, \emph{Every Massive Pure-Phase 3D and Magnetic-Field 2D Ising Scaling Limit Has Exactly One Lightest Particle}, Zenodo, doi:10.5281/zenodo.25633629 (2026).
+\bibitem{GoelLatticeAnalytic} D. Goel, \emph{Any Nonzero Magnetic Field Makes the Lattice Ising Inverse Correlation Length Jointly Real Analytic Across All Temperatures}, Zenodo, doi:10.5281/zenodo.25631545 (2026).
+\bibitem{Griffiths} R.~B. Griffiths, \emph{Correlations in Ising ferromagnets. I}, J. Math. Phys. \textbf{8} (1967), 478--483.
+\bibitem{GriffithsII} R.~B. Griffiths, \emph{Correlations in Ising ferromagnets. II. External magnetic fields}, J. Math. Phys. \textbf{8} (1967), 484--489.
+\bibitem{GHS} R.~B. Griffiths, C.~A. Hurst and S. Sherman, \emph{Concavity of magnetization of an Ising ferromagnet in a positive external field}, J. Math. Phys. \textbf{11} (1970), 790--795.
+\bibitem{GRS} F. Guerra, L. Rosen and B. Simon, \emph{The $P(\phi)_2$ Euclidean quantum field theory as classical statistical mechanics}, Ann. of Math. \textbf{101} (1975), 111--259.
+\bibitem{Huang} T.~C. Huang, \emph{Construction of the three-dimensional Ising conformal field theory}, Hexagon 2612.02399v2 (2026).
+\bibitem{Imbrie80} J.~Z. Imbrie, \emph{Mass spectrum of the two-dimensional $\lambda\varphi^4-\frac14\varphi^2-\mu\varphi$ quantum field model}, Comm. Math. Phys. \textbf{78} (1980), 169--200.
+\bibitem{JK} J. Jiang and F.~R. Klausen, \emph{An upper gap for the near-critical planar Ising model}, arXiv:2612.28882v1 (2026).
+\bibitem{LeeYang} T.~D. Lee and C.~N. Yang, \emph{Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model}, Phys. Rev. \textbf{87} (1952), 410--419.
+\bibitem{OttField} S. Ott, \emph{Sharp asymptotics for the truncated two-point function of the Ising model with a positive field}, Comm. Math. Phys. \textbf{374} (2020), 1361--1387, arXiv:1810.06869v2.
+\bibitem{PW} J. Peroni and H. Weber, \emph{Ergodicity of the infinite-volume $\Phi^4_3$ dynamics up to the critical temperature}, arXiv:2612.37339v2 (2026).
+\bibitem{Siciak69} J. Siciak, \emph{Separately analytic functions and envelopes of holomorphy of some lower dimensional subsets of $\C^n$}, Ann. Polon. Math. \textbf{22} (1969), 147--171.
+\bibitem{GriffithsSimon} B. Simon and R.~B. Griffiths, \emph{The $(\phi^4)_2$ field theory as a classical Ising model}, Comm. Math. Phys. \textbf{33} (1973), 145--164.
+\bibitem{SpencerMassGap} T. Spencer, \emph{The mass gap for the $P(\phi)_2$ quantum field model with a strong external field}, Comm. Math. Phys. \textbf{39} (1974), 63--76.
+\bibitem{Xu} H.-L. Xu, \emph{On the analyticity of the lightest particle mass of Ising field theory in a magnetic field}, arXiv:2405.09091 (2024).
+\bibitem{Zahariuta76} V.~P. Zahariuta, \emph{Separately analytic functions, generalizations of Hartogs' theorem, and envelopes of holomorphy}, Math. USSR-Sb. \textbf{30} (1976), 51--67.
+\bibitem{Zamolodchikov} A.~B. Zamolodchikov, \emph{Integrals of motion and S-matrix of the (scaled) $T=T_c$ Ising model with magnetic field}, Int. J. Mod. Phys. A \textbf{4} (1989), 4235--4248.
+\bibitem{ZamolodchikovHigh} A.~B. Zamolodchikov, \emph{Ising spectroscopy II: particles and poles at $T>T_c$}, arXiv:1310.4821.
+\end{thebibliography}
+\end{document}
