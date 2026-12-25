@@ -1,0 +1,158 @@
+version: v0.4
+project:
+  name: >-
+    Real Analyticity and Monotonicity of the Lightest Particle Mass in Nonzero-Field Continuum 2D/3D Ising and 2D/Above-Critical 3D phi^4, Strict in the Ising Families, from Explicit Continuum QFT and Operator Input Interfaces (1 compared theorem)
+  description: >-
+    One compared headline theorem in RegistryChallenge.lean formalizing Theorem 1.1 of the paper
+    for all four model family labels (A) planar 2D Ising scaling limits (planarIsing c), (B) 2D
+    phi^4_2 (phi4Two lam hlam mu with lam > 0), (C) above-critical 3D phi^4_3 (phi4Three lam mu
+    mu_c hlam hmu with lam > 0, mu_c < mu; mu_c is any real number below mu and Lean does not
+    define the critical mass mu_c(lam)), and (D) 3D Ising scaling limits (ising3D regime),
+    given explicit typed input structures qft : ContinuumQFTInputs F and ig : IsingGrowthInputs F
+    qft.m (zero custom Lean axioms) that package both cited published/companion continuum-limit
+    results and unformalized analytic, operator, measure-theoretic, and rescaling steps argued in
+    the paper itself. Theorem 1.1 (theorem_1_1) proves that m = qft.m is real-analytic and
+    nondecreasing on (0, infinity), even (m(-u) = m(u), directly from qft.m_even), and
+    real-analytic and nonincreasing on (-infinity, 0); moreover, when F.isIsing = true (families
+    (A) and (D)), m(u) -> infinity as |u| -> infinity and m is strictly increasing on (0, infinity)
+    and strictly decreasing on (-infinity, 0). The full ContinuumAnalyticMass library additionally
+    proves versions of all 10 numbered supporting statements of version 1 (Lemmas 2.1, 2.2(i) for
+    finite ferromagnetic Ising graphs, and 4.2 without external hypothesis structures; Lemma
+    2.2(ii), Propositions 2.3-2.4, Proposition 3.1, Lemmas 3.2-3.3, Lemma 4.1, and Proposition 4.3
+    given explicit typed input structures) and includes a toy non-vacuity witness for planarIsing 0
+    (ContinuumAnalyticMass/Proofs/Witness.lean) with m(u) = |u|^{8/15} and 1-dimensional Hilbert
+    spaces. The background real-analytic implicit function theorem is proved in
+    ContinuumAnalyticMass/External/AnalyticImplicit.lean (adapted under Apache-2.0 from Google
+    DeepMind PaperLib).
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.PR, math.CV]
+  msc2020: [81T08, 82B20, 82B26, 32D15]
+sources:
+- title: "The Lightest Particle Mass Varies Real-Analytically in Nonzero-Field Continuum 2D/3D Ising and 2D/Above-Critical 3D phi^4, Growing Strictly in Ising"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25637134
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25637134
+  relationship: formalizes
+  note: >-
+    Preprint, December 25, 2026 (version 1: doi:10.5281/zenodo.25637135; MathPreprints LXLMB.XRCJJ).
+    Theorem 1.1 and versions of all 10 numbered supporting statements of version 1 are proved in
+    ContinuumAnalyticMass/Paper/Statements.lean; the main result Theorem 1.1 is compared in
+    RegistryChallenge.lean / comparator.json.
+- title: "Companion Continuum Ising and phi^4 Spectral-Gap and Uniqueness Preprints"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25633629
+  type: paper
+  relationship: background
+  note: >-
+    Companion Zenodo series cited in ContinuumQFTInputs and IsingGrowthInputs: PartTwo (25599031),
+    PartFour (25604528), PartEight (25604669), PartJ (25626986), PartK (25627787), PartM (25633629),
+    Goel211 (25438636), Ordered (25549398), and Hot (25582076).
+- title: "Google DeepMind Formal Papers / PaperLib"
+  authors: [The PaperLib contributors]
+  id: "https://github.com/google-deepmind/formal-papers"
+  type: repository
+  location: https://github.com/google-deepmind/formal-papers
+  relationship: background
+  note: >-
+    Apache-2.0 Lean 4 source from which ContinuumAnalyticMass/External/AnalyticImplicit.lean
+    (real-analytic implicit function theorem) was adapted.
+related_formalizations: []
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Real Analyticity and Monotonicity of the Lightest Particle Mass in Nonzero-Field Continuum 2D/3D Ising and 2D/Above-Critical 3D phi^4, Strict in the Ising Families, from Explicit Continuum QFT and Operator Input Interfaces (1 compared theorem)
+  abstract: >-
+    Machine-checked Lean 4 proof of Theorem 1.1 of version 1 of the paper (compared in
+    RegistryChallenge.lean / comparator.json), together with versions of all 10 numbered supporting
+    statements (Lemmas 2.1, 2.2(i)-(ii), Propositions 2.3-2.4, Proposition 3.1, Lemmas 3.2-3.3,
+    Lemmas 4.1-4.2, and Proposition 4.3) in ContinuumAnalyticMass/Paper/Statements.lean. Given
+    explicit typed theorem parameters (qft : ContinuumQFTInputs F, ig : IsingGrowthInputs F qft.m)
+    with zero custom Lean axioms, the mass function m = qft.m is proved real-analytic and
+    nondecreasing on (0, infinity), even (from qft.m_even), and real-analytic and nonincreasing on
+    (-infinity, 0), and in the Ising families (A) and (D) grows strictly to +infinity as
+    |u| -> infinity.
+status:
+  scope: >-
+    The main theorem (Theorem 1.1) is compared in RegistryChallenge.lean / comparator.json given
+    explicit typed external inputs (qft : ContinuumQFTInputs F, ig : IsingGrowthInputs F qft.m)
+    with zero custom axioms; these structures package both cited continuum-limit literature results
+    and unformalized analytic, operator, measure-theoretic, and rescaling steps argued in the paper
+    itself. Versions of all 10 numbered supporting statements of version 1 (Lemmas 2.1, 2.2(i) for
+    finite ferromagnetic Ising graphs, and 4.2 without external hypothesis structures; Lemma
+    2.2(ii), Propositions 2.3-2.4, Proposition 3.1, Lemmas 3.2-3.3, Lemma 4.1, and Proposition 4.3
+    given typed input structures) are proved in ContinuumAnalyticMass/Paper/Statements.lean and
+    omitted from Comparator comparison. A toy non-vacuity witness in
+    ContinuumAnalyticMass/Proofs/Witness.lean verifies syntactic consistency of ContinuumQFTInputs
+    and IsingGrowthInputs for planarIsing 0 with m(u) = |u|^{8/15} and 1-dimensional Hilbert spaces.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Lean does not construct the continuum Euclidean QFT measures, Osterwalder-Schrader Hilbert
+    spaces, direct-integral momentum fibers, or C_c^infinity test functions from scratch; instead
+    the four model families are represented by ModelFamily labels (with explicit 0 < lam and
+    mu_c < mu proofs for phi4Two and phi4Three) and their continuum-limit and operator/measure
+    properties are passed via ContinuumQFTInputs F and IsingGrowthInputs F qft.m. These structures
+    include both cited results and unformalized steps argued in the paper: m_pos and m_even
+    (spin-flip symmetry), M_approx positivity/real-axis bound/cumulant convergence in Lemma 2.2
+    (the lattice phi^4 half of Lemma 2.2(i) is not formalized and lemma_2_2_ising_pos is proved
+    standalone), the spectral representation (2.5) and positive atom sigma_u({m(u)}), multiscale
+    tower bounds (with a single T_rho family across intervals) and wavepacket limit in Lemma 3.2,
+    cutoff tail bound, finite-reading factoring (for all r and delta > 0), pointwise interior-tilted
+    sandwich and exponential moments, and Bayes L^1/Gram bounds in Lemma 3.3, SVD/Tonelli
+    momentum-fiber decomposition, fiber operator inequality, convergence of Euclidean correlations,
+    and rank-1 fiber limit in SpectralGapInputs.fiber_gram_data (with existential finite rank
+    N >= 1 and s_seq -> m(u_0); its premise does not bind X_val and G_mat to the model, so it also
+    contains Lemma 3.3's finite-rank approximation), and 2D/3D rescaled-unit mass lower bounds in
+    Proposition 4.3. Proposition 3.1 proves the Markov good-set bound on B_{delta_0}, variational
+    Courant-Fischer second-eigenvalue lower bound, explicit d-dimensional Fejer kernel Fourier
+    identification, Stone-Weierstrass convergence using the assumed spectral polynomial pairing
+    estimate, dominated convergence, finite epsilon-net uniform convergence, and rank-1
+    contradiction in Lean. Lemma 3.3 asserts existence of bounded
+    X_val and G_mat making the 3-term HS remainder of hs.hsNormSq_K lie in [0, epsilon^2] (without
+    asserting in its conclusion that X_val and G_mat are concrete conditional expectations/Gram
+    matrices) and proves interior-tilted L^1/L^2 density convergence, denominator-free trace
+    convergence, and bilinear/Gram remainder assembly in Lean. The witness in Witness.lean is a toy
+    model for planarIsing 0 (c = 0 only, 1-dimensional Hilbert spaces, T_rho = id, where
+    fiber_gram_data holds vacuously) and does not construct the physical theories or witness
+    Ising3DScalingInputs.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: ContinuumAnalyticMass.Paper
+  statements:
+  - source: "Theorem 1.1 (Real analyticity and monotonicity of the lightest particle mass m(u) in nonzero-field continuum 2D/3D Ising and 2D/above-critical 3D phi^4, growing strictly to +infinity in Ising families (A) and (D)): given qft : ContinuumQFTInputs F and ig : IsingGrowthInputs F qft.m, qft.m is real-analytic and nondecreasing on (0, infinity), even (m(-u) = m(u), from qft.m_even), real-analytic and nonincreasing on (-infinity, 0), and when F.isIsing = true satisfies m(u) -> +infinity as |u| -> infinity, StrictMonoOn qft.m (Ioi 0), and StrictAntiOn qft.m (Iio 0)."
+    lean: ContinuumAnalyticMass.Paper.theorem_1_1
+    module: RegistryChallenge
+    status: proved
