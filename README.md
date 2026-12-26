@@ -1,9 +1,9 @@
 # The Lightest Particle Mass Varies Real-Analytically in Nonzero-Field Continuum 2D/3D Ising and 2D/Above-Critical 3D φ⁴, Growing Strictly in Ising
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-25)  
+**Version:** `v2` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/LXLMB.XRCJJ  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25637135  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25670449  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25637134
 
 ## Abstract
@@ -12,9 +12,11 @@ We consider the relativistic continuum quantum field theories obtained as scalin
 
 ## Contents
 
-- `paper/continuum_ising_phi4_analytic_mass_v1.pdf`: the paper (v1, 22 pages).
-- `paper/continuum_ising_phi4_analytic_mass_v1.tex`: its LaTeX source.
+- `paper/continuum_ising_phi4_analytic_mass_v2.pdf`: the paper (v2, 23 pages).
+- `paper/continuum_ising_phi4_analytic_mass_v2.tex`: its LaTeX source.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -25,7 +27,7 @@ We consider the relativistic continuum quantum field theories obtained as scalin
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-25 18:01:21 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981584** (`2026-12-25 18:19:26 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_continuum-ising-phi4-analytic-mass/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_continuum-ising-phi4-analytic-mass/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-25 18:01:21 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981584** (`2026-12-25 18:19:26 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
